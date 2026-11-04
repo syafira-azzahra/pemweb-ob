@@ -74,7 +74,6 @@ nav a:hover {
   display: flex;
   align-items: center;
 
-  /* Overlay digelapkan sedikit agar teks putih makin kontras */
   background-image:
     linear-gradient(rgba(0, 20, 50, 0.75), rgba(0, 20, 50, 0.75)),
     url('bg-tambak.jpg');
@@ -89,14 +88,13 @@ nav a:hover {
   padding: var(--space-4);
 }
 
-/* Perbaikan agar teks tidak nyaru */
 .hero-text h2 {
   font-size: clamp(1.8rem, 4vw, 3rem);
-  color: #ffffff !important; /* Memaksa warna putih */
+  color: #ffffff !important; 
   margin-top: 0;
   margin-bottom: var(--space-1);
   line-height: 1.2;
-  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8); /* Tambahan bayangan agar teks pop-out */
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
 }
 
 .hero-text p {
@@ -123,7 +121,7 @@ nav a:hover {
   padding: var(--space-3);
   border-top: 4px solid transparent;
   border-image: linear-gradient(135deg, #6AC88A, #107AA3) 1;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05); /* Sedikit bayangan pada card */
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
 }
 
 .card h3 {
@@ -163,7 +161,6 @@ section h2 {
   position: relative;
 }
 
-/* Garis bawah pemanis untuk judul section */
 section h2::after {
   content: "";
   display: block;
