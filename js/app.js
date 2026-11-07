@@ -226,7 +226,7 @@ function renderKolamData(data) {
 
     // Menggunakan map() dan join() untuk memproduksi elemen HTML Card
     containerDaftarApi.innerHTML = data.map(item => `
-        <article class="card ${item.status === 'Kritis' ? 'card-waspada' : (item.status === 'Waspada' ? 'card-waspada' : 'card-normal')}" style="border-width: 2px;">
+        <article class="iot-card ${item.status === 'Kritis' ? 'iot-card--critical' : (item.status === 'Waspada' ? 'iot-card--warning' : 'iot-card--normal')}">
             <h3 style="margin-top: 0; margin-bottom: 10px;">${item.nama_kolam}</h3>
             <p style="margin: 5px 0;"><strong>pH Air:</strong> ${item.ph}</p>
             <p style="margin: 5px 0;"><strong>Suhu:</strong> ${item.suhu}&deg;C</p>

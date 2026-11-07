@@ -1,252 +1,404 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --brand: #157E96;
-  --brand-dark: #0048A0;
-  --brand-light: #4DA898;
-  --accent: #6AC88A;
+  --brand: #168fa1;
+  --brand-dark: #123c4a;
+  --brand-light: #71bcae;
+  --mint: #dff3eb;
   --surface: #ffffff;
-  --background: #f4f6f0;
-  --text: #1c1c1c;
-  --warning: #ffb703;
-  --danger: #e63946;
-
-  --space-1: 0.5rem;
+  --background: #f4f8f7;
+  --text: #18343b;
+  --muted: #647b80;
+  --line: #dfe9e7;
+  --warning: #e5a43a;
+  --danger: #dc5a68;
+  --success: #2f9d6a;
+  --shadow: 0 14px 35px rgba(31, 87, 91, 0.08);
+  --radius: 18px;
+  --space-1: .5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
   --space-4: 2rem;
-
-  --radius: 0.75rem;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  /* Font diganti ke Poppins agar lebih modern dan menarik */
-  font-family: 'Poppins', system-ui, "Segoe UI", sans-serif;
-  line-height: 1.6;
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  line-height: 1.65;
   color: var(--text);
-  background-color: var(--background);
+  background:
+    radial-gradient(circle at 8% 12%, rgba(112, 188, 174, .12), transparent 22rem),
+    var(--background);
 }
 
-/* ============================================
-    HEADER & NAVIGASI
-   ============================================ */
 header {
-  background: linear-gradient(135deg, #157E96, #0048A0);
-  color: white;
-  padding: var(--space-2) var(--space-3);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(214, 228, 225, .9);
 }
-
-header h1 {
-  margin: 0 0 var(--space-2) 0;
-  font-weight: 700;
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  font-weight: 600;
-  padding: 0.3rem 0.5rem;
-  transition: opacity 0.2s ease;
-}
-
-nav a:hover {
-  text-decoration: underline;
-  opacity: 0.8;
-}
-
-/* ============================================
-    HERO SECTION — full width, foto background
-   ============================================ */
-.hero {
-  width: 100%;
-  min-height: 450px;
+.header-inner {
+  width: min(100% - 2rem, 72rem);
+  min-height: 72px;
+  margin-inline: auto;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+header h1 {
+  margin: 0;
+  color: var(--brand-dark);
+  font-size: 1.25rem;
+  letter-spacing: -.03em;
+}
+header h1::before { content: "●"; color: var(--brand-light); margin-right: .55rem; }
+nav { display: flex; align-items: center; gap: .25rem; }
+nav a {
+  color: #4e696e;
+  text-decoration: none;
+  font-size: .875rem;
+  font-weight: 700;
+  padding: .65rem .8rem;
+  border-radius: 10px;
+  transition: .2s ease;
+}
+nav a:hover { color: var(--brand-dark); background: var(--mint); }
 
-  background-image:
-    linear-gradient(rgba(0, 20, 50, 0.75), rgba(0, 20, 50, 0.75)),
-    url('bg-tambak.jpg');
+.hero {
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  background-image: linear-gradient(100deg, rgba(7, 70, 79, .88), rgba(7, 70, 79, .48)), url('bg-tambak.jpg');
   background-size: cover;
   background-position: center;
-  background-repeat: no-repeat;
 }
-
 .hero-text {
   width: min(100% - 2rem, 72rem);
   margin-inline: auto;
-  padding: var(--space-4);
+  padding: 3rem 0;
 }
-
 .hero-text h2 {
-  font-size: clamp(1.8rem, 4vw, 3rem);
-  color: #ffffff !important; 
-  margin-top: 0;
-  margin-bottom: var(--space-1);
-  line-height: 1.2;
-  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+  max-width: 680px;
+  margin: 0 0 1rem;
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -.05em;
 }
-
 .hero-text p {
-  max-width: 40rem;
-  font-size: 1.15rem;
-  color: #ffffff;
-  font-weight: 300;
-  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+  max-width: 620px;
+  margin: 0;
+  color: rgba(255, 255, 255, .86);
+  font-size: clamp(.95rem, 2vw, 1.12rem);
 }
 
-/* ============================================
-    CARD / RINGKASAN FITUR
-   ============================================ */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: var(--space-2);
-}
-
-.card {
-  background-color: var(--surface);
-  border: 1px solid #ddd;
-  border-radius: var(--radius);
-  padding: var(--space-3);
-  border-top: 4px solid transparent;
-  border-image: linear-gradient(135deg, #6AC88A, #107AA3) 1;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
-}
-
-.card h3 {
-  color: var(--brand);
-  margin-top: 0;
-  font-weight: 600;
-}
-
-@media (min-width: 40rem) {
-  .cards {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 60rem) {
-  .cards {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* ============================================
-    SECTION UMUM (di dalam main, ada max-width)
-   ============================================ */
-main {
-  width: min(100% - 2rem, 72rem);
-  margin-inline: auto;
-}
-
-section {
-  padding: var(--space-4) 0;
-}
-
+main { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+section { padding: 4rem 0 1rem; scroll-margin-top: 88px; }
 section h2 {
+  margin: 0 0 1.5rem;
   color: var(--brand-dark);
-  font-weight: 700;
-  margin-bottom: var(--space-3);
-  position: relative;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  letter-spacing: -.035em;
 }
-
 section h2::after {
   content: "";
   display: block;
-  width: 50px;
+  width: 44px;
   height: 4px;
-  background: var(--brand-light);
   margin-top: 8px;
-  border-radius: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand-light), var(--brand));
 }
 
-/* ============================================
-    FORM
-   ============================================ */
-label {
-  display: block;
-  font-weight: 600;
-  margin-top: var(--space-2);
-  margin-bottom: 0.3rem;
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.card {
+  margin: 0;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: transform .2s ease, box-shadow .2s ease;
 }
+.card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(31, 87, 91, .12); }
+.card h3 { margin: 0 0 .5rem; color: var(--brand-dark); font-size: 1rem; }
+.card p { margin: .35rem 0; color: var(--muted); }
+.card-waspada { border-color: rgba(220, 90, 104, .55); border-left: 5px solid var(--danger); }
+.card-normal { border-color: rgba(47, 157, 106, .38); border-left: 5px solid var(--success); }
 
-input,
-textarea {
+.toolbar {
+  margin-bottom: 1rem;
+  padding: .8rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .75);
+}
+.toolbar label { margin: 0; white-space: nowrap; color: var(--muted); font-size: .82rem; }
+.toolbar input, .toolbar select { max-width: 280px; }
+.toolbar-harian {
+  margin: 0 0 1rem;
+  flex-wrap: wrap;
+}
+.toolbar-field {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.toolbar-field-limit { margin-left: .25rem; }
+
+.form-catat {
+  margin-bottom: 1.25rem;
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.form-catat h3 { margin: 0 0 1rem; color: var(--brand-dark); }
+.form-catat form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+}
+.form-group { margin: 0; display: flex; flex-direction: column; }
+label { display: block; margin: 0 0 .45rem; color: var(--brand-dark); font-size: .82rem; font-weight: 700; }
+input, select, textarea {
   width: 100%;
-  padding: 0.8rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-family: inherit;
-  background-color: #fafafa;
+  padding: .78rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  outline: none;
+  font: inherit;
+  font-size: .9rem;
+  color: var(--text);
+  background: #fbfdfc;
+  transition: .2s ease;
 }
+input:focus, select:focus, textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 4px rgba(22, 143, 161, .1); }
+.form-group input.input-error, .form-group select.input-error { border-color: var(--danger); background: #fffafb; }
+.error-text { display: none; margin-top: .35rem; color: var(--danger); font-size: .75rem; }
+.error-summary { display: none; margin-bottom: 1rem; padding: .75rem 1rem; border: 1px solid #f2bbc3; border-radius: 10px; color: #9a3b47; background: #fff5f6; }
+
+.form-catat form .form-group:nth-child(5),
+.form-catat form > small,
+.form-catat form > button,
+.form-catat form > div:nth-last-child(2) { grid-column: 1 / -1; }
+.form-catat form .form-group:nth-last-child(1) { grid-column: 1 / -1; }
+.form-catat input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--brand); }
+.form-catat form > div:nth-child(5) { display: flex !important; align-items: center !important; gap: .65rem !important; }
+.form-catat form > div:nth-child(5) label { margin: 0; }
 
 button {
-  margin-top: var(--space-3);
-  background: linear-gradient(135deg, #4DA898, #0B74AD);
-  color: white;
-  border: none;
-  padding: 0.8rem 2rem;
-  font-weight: 600;
-  font-size: 1rem;
-  border-radius: var(--radius);
+  margin: 0;
+  border: 0;
+  border-radius: 10px;
+  padding: .78rem 1.15rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand-light), var(--brand));
+  font: inherit;
+  font-weight: 800;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: .2s ease;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(22, 143, 161, .2); }
+button.btn-submit { grid-column: 1 / -1; justify-self: start; }
+button.btn-detail { margin-top: .75rem; padding: .55rem .85rem; font-size: .78rem; }
+
+#detail-area {
+  display: none;
+  margin-bottom: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #eed9a0;
+  border-radius: 12px;
+  color: #7b6126;
+  background: #fffaf0;
+}
+#detail-area h3 { margin: 0 0 .25rem; }
+#detail-area p { margin: 0; }
+#daftar-tambak { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+
+.horizontal-slider,
+.water-slider {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 6px 4px 18px;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 4px;
+  -webkit-overflow-scrolling: touch;
 }
 
-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(11, 116, 173, 0.3);
+.water-slider > .iot-card {
+  flex: 0 0 300px;
+  width: 300px;
+  min-width: 300px;
+  scroll-snap-align: start;
 }
 
-/* ============================================
-    FOCUS STATE (Untuk Aksesibilitas)
-   ============================================ */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-  outline: 3px solid var(--brand-dark);
-  outline-offset: 3px;
-}
+.horizontal-slider::-webkit-scrollbar { height: 8px; }
+.horizontal-slider::-webkit-scrollbar-track { border-radius: 99px; background: #e8efed; }
+.horizontal-slider::-webkit-scrollbar-thumb { border-radius: 99px; background: var(--brand-light); }
 
-header a[href="#main"] {
-  position: absolute;
-  left: -999px;
-  background: white;
+/* Kartu sensor air: desain mandiri dan tidak membagikan layout CCTV. */
+.iot-card {
+  box-sizing: border-box;
+  min-height: 190px;
+  margin: 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-left-width: 5px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 10px 24px rgba(31, 87, 91, .08);
+  color: var(--text);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.iot-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(31, 87, 91, .12);
+}
+.iot-card h3 {
+  margin: 0 0 14px;
   color: var(--brand-dark);
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+.iot-card p {
+  margin: 7px 0;
+  color: var(--muted);
+  font-size: .88rem;
+}
+.iot-card--normal { border-left-color: var(--success); }
+.iot-card--warning { border-left-color: var(--warning); }
+.iot-card--critical { border-left-color: var(--danger); }
+
+/* Kartu CCTV: tidak mewarisi .card atau .iot-card. */
+.cctv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
-header a[href="#main"]:focus-visible {
-  left: var(--space-2);
-  top: var(--space-2);
-  z-index: 100;
+.cctv-slide-box {
+  box-sizing: border-box;
+  width: 100%;
+  height: 260px;
+  min-height: 260px;
+  max-height: 260px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  color: #d7e8e8;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(72, 135, 145, .18), transparent 34%),
+    linear-gradient(145deg, #173b47, #0d252d);
+  box-shadow: 0 12px 28px rgba(13, 37, 45, .16), inset 0 0 0 1px rgba(172, 215, 215, .08);
+}
+.cctv-slide-box .cctv-badge {
+  margin: 0 0 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--danger);
+  box-shadow: 0 4px 12px rgba(220, 90, 104, .24);
+  font-size: .72rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.cctv-slide-box p {
+  margin: 0;
+  color: #d7e8e8;
+  font-size: .86rem;
+  line-height: 1.3;
+}
+.loading-state { padding: 1rem; border-radius: 12px; color: var(--muted); background: var(--surface); text-align: center; }
+.error-box-api { display: none; margin-bottom: 1rem; padding: 1rem; border-radius: 12px; color: #8d3a44; background: #fff1f3; }
+.error-box-api button { margin-top: .5rem; }
+
+.news-image { height: 180px; border-radius: 17px 17px 0 0; }
+.news-content { padding: 1.1rem; }
+.news-date { color: var(--brand); font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+.news-content p { font-size: .88rem; }
+
+#cara-kerja ol { margin: 0; padding-left: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: .75rem; list-style: none; counter-reset: steps; }
+#cara-kerja li { counter-increment: steps; padding: 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--muted); font-size: .85rem; }
+#cara-kerja li::before { content: counter(steps); width: 32px; height: 32px; margin-bottom: .75rem; display: grid; place-items: center; border-radius: 50%; color: #fff; background: var(--brand); font-weight: 800; }
+
+#kontak form { max-width: 680px; padding: 1.5rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+#kontak form label { grid-column: 1 / -1; margin-bottom: -.65rem; }
+#kontak form textarea { min-height: 110px; resize: vertical; }
+#kontak form textarea + button { grid-column: 1 / -1; justify-self: start; }
+
+footer { margin-top: 4rem; padding: 2rem 1rem; color: rgba(255,255,255,.82); text-align: center; background: var(--brand-dark); }
+footer p { margin: .25rem 0; }
+footer a { color: #bfe9dc; font-weight: 800; text-decoration: none; }
+
+header a[href="#main"] { position: absolute; left: -999px; }
+header a[href="#main"]:focus { left: 1rem; top: .8rem; z-index: 100; padding: .5rem .8rem; border-radius: 8px; color: var(--brand-dark); background: #fff; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid rgba(22, 143, 161, .28); outline-offset: 3px; }
+
+@media (max-width: 900px) {
+  nav { overflow-x: auto; max-width: 65%; }
+  nav a { white-space: nowrap; }
+  .cards, #daftar-tambak { grid-template-columns: repeat(2, 1fr); }
+  #cara-kerja ol { grid-template-columns: repeat(2, 1fr); }
+  #cara-kerja li:last-child { grid-column: 1 / -1; }
 }
 
-/* ============================================
-    FOOTER
-   ============================================ */
-footer {
-  background: linear-gradient(135deg, #0f596a, #00326e);
-  color: white;
-  text-align: center;
-  padding: var(--space-3);
-  margin-top: var(--space-4);
-}
-
-footer a {
-  color: var(--accent);
-  font-weight: 600;
+@media (max-width: 640px) {
+  .header-inner { min-height: 64px; }
+  header h1 { font-size: 1.05rem; }
+  nav { max-width: 58%; }
+  nav a { font-size: .78rem; padding: .55rem; }
+  .hero { min-height: 330px; }
+  section { padding-top: 3rem; }
+  .cards, #daftar-tambak { grid-template-columns: 1fr; }
+  .toolbar { align-items: stretch; flex-direction: column; }
+  .toolbar label { margin-top: .25rem; }
+  .toolbar input, .toolbar select { max-width: none; }
+  .toolbar-field,
+  .toolbar-field-limit {
+    width: 100%;
+    margin-left: 0;
+    align-items: stretch;
+    flex-direction: column;
+    gap: .35rem;
+  }
+  .form-catat form, #kontak form { grid-template-columns: 1fr; }
+  .form-catat form .form-group, button.btn-submit { grid-column: 1 !important; }
+  .water-slider > .iot-card {
+    flex-basis: min(82vw, 300px);
+    width: min(82vw, 300px);
+    min-width: min(82vw, 300px);
+  }
+  .cctv-grid {
+    grid-template-columns: 1fr;
+  }
+  .cctv-slide-box {
+    width: 100%;
+    height: 220px;
+    min-height: 220px;
+    max-height: 220px;
+  }
+  #cara-kerja ol { grid-template-columns: 1fr; }
+  #cara-kerja li:last-child { grid-column: auto; }
+  #kontak form label { grid-column: 1; }
+  footer { text-align: left; }
 }
