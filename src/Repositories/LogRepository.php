@@ -1,17 +1,25 @@
 <?php
-// src/Repositories/LogRepository.php
+class LogRepository {
+    private $pdo;
 
-final class LogRepository {
-    public function __construct(private PDO $pdo) {}
+    public function __construct(PDO $pdo) {
+        $this->pdo = $pdo;
+    }
 
-    // Mengambil seluruh data catatan pakan digabung dengan nama kolam (JOIN)
-    public function all(): array {
-        $sql = "SELECT l.id, p.name AS pool_name, p.commodity, l.record_date, 
-                       l.feed_given, l.feed_left, l.status, l.created_at
-                FROM feeding_logs l
-                JOIN pools p ON p.id = l.pool_id
-                ORDER BY l.record_date DESC";
-                
+    public function getAll() {
+        $sql = "SELECT p.id, k.nama_kolam, p.tanggal, p.pakan_diberikan, p.sisa_pakan 
+                FROM pencatatan p JOIN kolam k ON p.kolam_id = k.id";
         return $this->pdo->query($sql)->fetchAll();
+    }
+
+    public function getByKolamId($kolam_id) {
+        $sql = "SELECT p.id, k.nama_kolam, p.tanggal, p.pakan_diberikan, p.sisa_pakan 
+                FROM pencatatan p JOIN kolam k ON p.kolam_id = k.id 
+                WHERE p.kolam_id = :kolam_id";
+        
+        $stmt = $this->pdo->prepare($sql); 
+        $stmt->execute(['kolam_id' => $kolam_id]); 
+        
+        return $stmt->fetchAll(); 
     }
 }
