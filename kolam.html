@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kelola data kolam budidaya SiJaga Tambak.">
+  <title>Data Kolam · SiJaga Tambak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css"><script type="module" src="js/pages/kolam.js"></script>
+</head>
+<body data-page="pools">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi aplikasi">
+      <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.png" alt="Logo SiJaga Tambak"></a>
+      <div class="nav-caption">MENU UTAMA</div><nav class="side-nav">
+        <a class="nav-link" href="index.html"><span class="nav-icon">▦</span>Dashboard</a>
+        <a class="nav-link active" href="kolam.html" aria-current="page"><span class="nav-icon">◉</span>Data Kolam</a>
+        <a class="nav-link" href="pencatatan.html"><span class="nav-icon">≋</span>Pencatatan Pakan</a>
+        <a class="nav-link" href="berita.html"><span class="nav-icon">◷</span>Berita & Cuaca</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="help-card"><span class="help-icon"></span><strong>Butuh bantuan?</strong><p>Hubungi tim pengelola tambak.</p><a href="mailto:info@sijagatambak.local">Hubungi kami <span>↗</span></a></div><div class="profile-button"><span class="avatar">ST</span><span class="profile-copy"><strong data-current-user>Pengguna</strong><small data-current-role>Role</small></span><button class="logout-button" type="button" data-logout aria-label="Keluar">↪</button></div></div>
+    </aside>
+    <div class="sidebar-scrim" data-close-menu></div>
+    <main class="main-area"><header class="topbar"><button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="sidebar"><span></span><span></span><span></span></button><div class="breadcrumb"><span>Halaman</span><b>/</b><strong>Data Kolam</strong></div><div class="topbar-actions"><span class="today-label" data-today></span><span class="role-pill" data-current-role></span><button class="logout-button logout-top" type="button" data-logout>Keluar</button></div></header>
+      <div class="content">
+        <section class="page-heading"><div><p class="eyebrow">MANAJEMEN TAMBAK</p><h1>Data Kolam</h1><p class="page-subtitle" data-pool-page-subtitle>Kelola informasi kolam budidaya udang dan bandeng.</p></div><button class="button button-primary" type="button" data-open-pool-form><span>＋</span><span data-pool-button-label>Tambah Kolam</span></button></section>
+        <div class="notice notice-info" data-mode-notice role="status" hidden></div>
+        <section class="metric-grid metric-grid-compact"><article class="metric-card"><div class="metric-top"><span>Total Kolam</span><span class="metric-icon icon-blue">◉</span></div><div class="metric-value" data-pool-total>—</div><div class="metric-foot">Kolam terdaftar</div></article><article class="metric-card"><div class="metric-top"><span>Udang Vaname</span><span class="metric-icon icon-teal">⌁</span></div><div class="metric-value" data-shrimp-count>—</div><div class="metric-foot">Kolam budidaya udang</div></article><article class="metric-card"><div class="metric-top"><span>Ikan Bandeng</span><span class="metric-icon icon-purple">⌁</span></div><div class="metric-value" data-milkfish-count>—</div><div class="metric-foot">Kolam budidaya bandeng</div></article></section>
+        <section class="panel table-panel"><div class="panel-heading panel-heading-wrap"><div><h2>Daftar Kolam</h2><p>Informasi kolam yang dikelola di Tambak Laut</p></div><label class="search-field"><span>⌕</span><input type="search" placeholder="Cari nama kolam..." aria-label="Cari nama kolam" data-pool-search></label></div><div class="table-scroll"><table><thead><tr><th>Nama Kolam</th><th>Komoditas</th><th>Tanggal Dibuat</th><th>Status</th><th>Aksi</th></tr></thead><tbody data-pool-rows><tr><td colspan="5" class="empty-cell">Memuat daftar kolam...</td></tr></tbody></table></div><div class="table-footer"><span data-pool-count>0 kolam</span><span>Data kolam SiJaga Tambak</span></div></section>
+        <section class="panel table-panel request-panel" data-role-allow="admin"><div class="panel-heading"><div><h2>Pengajuan Kolam Baru</h2><p>Tinjau permintaan dari pemilik dan penjaga tambak</p></div></div><div class="table-scroll"><table><thead><tr><th>Nama Kolam</th><th>Komoditas</th><th>Pengaju</th><th>Catatan</th><th>Status</th><th>Aksi</th></tr></thead><tbody data-pool-requests><tr><td colspan="6" class="empty-cell">Memuat pengajuan...</td></tr></tbody></table></div></section>
+        <footer class="footer"><span>© 2026 SiJaga Tambak · Tambak Laut, Tarakan</span><span>Menjaga tambak, menjaga masa depan.</span></footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="modal" data-pool-dialog aria-labelledby="pool-dialog-title"><form class="modal-card" data-pool-form novalidate><div class="modal-heading"><div><p class="eyebrow">DATA TAMBAK</p><h2 id="pool-dialog-title">Tambah Kolam</h2></div><button type="button" class="icon-button modal-close" aria-label="Tutup" data-close-dialog>×</button></div><p class="form-feedback" data-pool-feedback role="alert"></p><input type="hidden" name="id"><label for="pool-name">Nama kolam</label><input id="pool-name" name="name" type="text" maxlength="100" placeholder="Contoh: Kolam Delta" required><small class="field-error" data-error="name"></small><label for="pool-commodity">Komoditas</label><select id="pool-commodity" name="commodity" required><option value="">Pilih komoditas</option><option>Udang Vaname</option><option>Ikan Bandeng</option><option>Campuran</option></select><small class="field-error" data-error="commodity"></small><label for="pool-request-note">Catatan pengajuan <span data-request-required hidden>*</span></label><textarea id="pool-request-note" name="note" rows="3" maxlength="300" placeholder="Contoh: kolam baru siap digunakan"></textarea><small class="field-error" data-error="note"></small><div class="modal-actions"><button type="button" class="button button-outline" data-close-dialog>Batal</button><button type="submit" class="button button-primary" data-pool-submit>Simpan Kolam</button></div></form></dialog>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Berita akuakultur dan prakiraan cuaca pesisir Tambak.">
+  <title>Berita & Cuaca · SiJaga Tambak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css"><script type="module" src="js/pages/berita.js"></script>
+</head>
+<body data-page="news">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi aplikasi">
+      <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.png" alt="Logo SiJaga Tambak"></a>
+      <div class="nav-caption">MENU UTAMA</div>
+      <nav class="side-nav">
+        <a class="nav-link" href="index.html"><span class="nav-icon">▦</span>Dashboard</a>
+        <a class="nav-link" data-role-allow="admin,owner" href="kolam.html"><span class="nav-icon">◉</span>Data Kolam</a>
+        <a class="nav-link" href="pencatatan.html"><span class="nav-icon">≋</span>Pencatatan Pakan</a>
+        <a class="nav-link active" href="berita.html" aria-current="page"><span class="nav-icon">◷</span>Berita & Cuaca</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="help-card"><span class="help-icon"></span><strong>Butuh bantuan?</strong><p>Hubungi tim pengelola tambak.</p><a href="mailto:info@sijagatambak.local">Hubungi kami <span>↗</span></a></div><div class="profile-button"><span class="avatar">ST</span><span class="profile-copy"><strong data-current-user>Pengguna</strong><small data-current-role>Role</small></span><button class="logout-button" type="button" data-logout aria-label="Keluar">↪</button></div></div>
+    </aside>
+    <div class="sidebar-scrim" data-close-menu></div>
+    <main class="main-area">
+      <header class="topbar"><button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="sidebar"><span></span><span></span><span></span></button><div class="breadcrumb"><span>Halaman</span><b>/</b><strong>Berita & Cuaca</strong></div><div class="topbar-actions"><span class="today-label" data-today></span><span class="role-pill" data-current-role></span><button class="logout-button logout-top" type="button" data-logout>Keluar</button></div></header>
+      <div class="content">
+        <section class="page-heading"><div><p class="eyebrow">INFORMASI PESISIR</p><h1>Berita & Cuaca</h1><p class="page-subtitle">Informasi akuakultur dan prakiraan cuaca untuk Tmabak</p></div><button class="button button-outline" type="button" data-refresh-public>↻ Perbarui data</button></section>
+        <section class="weather-layout" aria-label="Prakiraan cuaca">
+          <article class="panel weather-current"><div class="weather-location"><span>⌖</span> TARAKAN <span class="live-pill"><i></i> LIVE</span></div><div class="weather-now"><span class="weather-symbol" data-weather-symbol>◌</span><div><strong data-weather-temperature>—°</strong><span data-weather-description>Memuat cuaca...</span></div></div><div class="weather-stats"><div><span>Terasa seperti</span><strong data-weather-feels>—°</strong></div><div><span>Kelembapan</span><strong data-weather-humidity>—%</strong></div><div><span>Kecepatan angin</span><strong data-weather-wind>— km/j</strong></div><div><span>Curah hujan</span><strong data-weather-rain>— mm</strong></div></div><p class="weather-updated" data-weather-updated></p><p class="public-error" data-weather-error role="status" hidden></p></article>
+          <article class="panel forecast-panel"><div class="panel-heading"><div><h2>Prakiraan 5 Hari</h2><p>Perkiraan cuaca pesisir Tarakan</p></div><span class="forecast-icon">☀</span></div><div class="forecast-list" data-forecast-list><p class="empty-cell">Memuat prakiraan...</p></div><p class="public-error" data-forecast-error role="status" hidden></p></article>
+        </section>
+        <section class="panel announcement-panel" data-role-allow="admin"><div class="panel-heading"><div><h2>Pengumuman SiJaga</h2><p>Kelola informasi khusus untuk pengguna aplikasi</p></div></div><form class="announcement-form" data-announcement-form novalidate><div class="field"><label for="announcement-title">Judul pengumuman <span>*</span></label><input id="announcement-title" name="title" type="text" maxlength="120" placeholder="Contoh: Jadwal pemeriksaan kualitas air" required><small class="field-error" data-error="title"></small></div><div class="field"><label for="announcement-content">Isi pengumuman <span>*</span></label><textarea id="announcement-content" name="content" rows="3" maxlength="1000" placeholder="Tulis informasi untuk pemilik dan penjaga tambak..." required></textarea><small class="field-error" data-error="content"></small></div><p class="form-feedback" data-announcement-feedback role="alert"></p><button class="button button-primary" type="submit">＋ Terbitkan Pengumuman</button></form><div class="announcement-list" data-announcement-list><p class="empty-cell">Belum ada pengumuman.</p></div></section>
+        <section class="news-section"><div class="section-title"><div><p class="eyebrow">KABAR AKUAKULTUR</p><h2>Berita Perikanan Terkini</h2><p>Berita publik tentang budidaya dan perikanan Indonesia.</p></div><span class="news-source">Sumber: Google News RSS</span></div><p class="public-error" data-news-error role="status" hidden></p><div class="news-grid" data-news-list><article class="panel news-placeholder">Mengambil berita terbaru...</article></div></section>
+        <footer class="footer"><span>© 2026 SiJaga Tambak · Tarakan</span><span>Cuaca: Open-Meteo · Berita: Google News RSS</span></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

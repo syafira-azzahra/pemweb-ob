@@ -1,25 +1,14 @@
 <?php
-class LogRepository {
-    private $pdo;
+declare(strict_types=1);
 
-    public function __construct(PDO $pdo) {
-        $this->pdo = $pdo;
-    }
+final class LogRepository {
+    public function __construct(private PDO $pdo) {}
 
-    public function getAll() {
-        $sql = "SELECT p.id, k.nama_kolam, p.tanggal, p.pakan_diberikan, p.sisa_pakan 
-                FROM pencatatan p JOIN kolam k ON p.kolam_id = k.id";
+    public function all(): array {
+        $sql = 'SELECT p.*, k.nama_kolam
+                FROM pencatatan p
+                JOIN kolam k ON k.id = p.kolam_id
+                ORDER BY p.id DESC';
         return $this->pdo->query($sql)->fetchAll();
-    }
-
-    public function getByKolamId($kolam_id) {
-        $sql = "SELECT p.id, k.nama_kolam, p.tanggal, p.pakan_diberikan, p.sisa_pakan 
-                FROM pencatatan p JOIN kolam k ON p.kolam_id = k.id 
-                WHERE p.kolam_id = :kolam_id";
-        
-        $stmt = $this->pdo->prepare($sql); 
-        $stmt->execute(['kolam_id' => $kolam_id]); 
-        
-        return $stmt->fetchAll(); 
     }
 }

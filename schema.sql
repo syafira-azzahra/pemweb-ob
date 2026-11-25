@@ -20,9 +20,9 @@ CREATE TABLE feeding_logs (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO pools (name, commodity) VALUES 
-('Kolam Alpha', 'Udang Vaname'),
-('Kolam Beta', 'Ikan Bandeng'),
-('Kolam Gamma', 'Udang Vaname');
+('Kolam 1', 'Udang Vaname'),
+('Kolam 2', 'Ikan Bandeng'),
+('Kolam 3', 'Udang Vaname');
 
 INSERT INTO feeding_logs (pool_id, record_date, feed_given, feed_left, status) VALUES 
 (1, '2026-10-03', 50.00, 5.00, 'Optimal'),

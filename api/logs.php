@@ -1,8 +1,8 @@
 <?php
-// api/logs.php
+declare(strict_types=1);
 
-require_once __DIR__ . '/../src/Database.php';
-require_once __DIR__ . '/../src/Repositories/LogRepository.php';
+require_once dirname(__DIR__) . '/src/Database.php';
+require_once dirname(__DIR__) . '/src/Repositories/LogRepository.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -14,14 +14,12 @@ try {
     http_response_code(200);
     echo json_encode([
         'success' => true,
-        'count'   => count($logs),
-        'data'    => $logs
-    ], JSON_PRETTY_PRINT);
-
-} catch (Exception $e) {
+        'data' => $logs
+    ]);
+} catch (Throwable $e) {
     http_response_code(500);
     echo json_encode([
         'success' => false,
-        'message' => 'Terjadi kesalahan pada server database.'
+        'message' => 'Terjadi kesalahan internal pada server',
     ]);
 }

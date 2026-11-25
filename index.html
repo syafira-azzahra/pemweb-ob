@@ -1,217 +1,57 @@
 <!doctype html>
 <html lang="id">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="SiJaga Tambak - Sistem monitoring kesehatan tambak udang-bandeng berbasis web">
-    <title>SiJaga Tambak - Monitoring Kesehatan Tambak</title>
-    <link rel="stylesheet" href="styles.css?v=4">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dashboard monitoring kesehatan dan logistik pakan SiJaga Tambak, Tambak Laut, Tarakan.">
+  <title>Dashboard · SiJaga Tambak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script type="module" src="js/pages/dashboard.js"></script>
 </head>
-<body>
-
-    <header>
-        <a href="#main">Lewati ke konten utama</a>
-        <div class="header-inner">
-            <h1>SiJaga Tambak</h1>
-            <nav aria-label="Navigasi utama">
-                <a href="#tentang">Tentang</a>
-                <a href="#fitur">Fitur</a>
-                <a href="#pemantauan">Pemantauan</a>
-                <a href="#cara-kerja">Cara Kerja</a>
-                <a href="#kontak">Kontak</a>
-            </nav>
-        </div>
-    </header>
-
-    <section class="hero">
-        <div class="hero-text">
-            <h2>Pantau Kesehatan Tambak Lebih Dini</h2>
-            <p>SiJaga Tambak membantu penjaga dan pemilik tambak mendeteksi tanda-tanda penyakit sebelum terlambat.</p>
-        </div>
-    </section>
-
-    <main id="main">
-        <section id="tentang">
-            <h2>Tentang SiJaga Tambak</h2>
-            <p>SiJaga Tambak adalah sistem monitoring kesehatan tambak udang dan bandeng berbasis web, yang membantu penjaga tambak dan pemilik tambak memantau kondisi kolam melalui pencatatan konsumsi pakan harian.</p>
+<body data-page="dashboard">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi aplikasi">
+      <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.png" alt="Logo SiJaga Tambak"></a>
+      <div class="nav-caption">MENU UTAMA</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="index.html" aria-current="page"><span class="nav-icon">▦</span>Dashboard</a>
+        <a class="nav-link" data-role-allow="admin,owner" href="kolam.html"><span class="nav-icon">◉</span>Data Kolam</a>
+        <a class="nav-link" href="pencatatan.html"><span class="nav-icon">≋</span>Pencatatan Pakan</a>
+        <a class="nav-link" href="berita.html"><span class="nav-icon">◷</span>Berita & Cuaca</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon"></span><strong>Butuh bantuan?</strong><p>Hubungi tim pengelola tambak.</p><a href="mailto:info@sijagatambak.local">Hubungi kami <span>↗</span></a></div>
+        <div class="profile-button"><span class="avatar">ST</span><span class="profile-copy"><strong data-current-user>Pengguna</strong><small data-current-role>Role</small></span><button class="logout-button" type="button" data-logout aria-label="Keluar">↪</button></div>
+      </div>
+    </aside>
+    <div class="sidebar-scrim" data-close-menu></div>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="sidebar"><span></span><span></span><span></span></button>
+        <div class="breadcrumb"><span>Halaman</span><b>/</b><strong>Dashboard</strong></div>
+        <div class="topbar-actions"><span class="today-label" data-today></span><span class="role-pill" data-current-role></span><button class="logout-button logout-top" type="button" data-logout>Keluar</button></div>
+      </header>
+      <div class="content">
+        <section class="page-heading"><div><p class="eyebrow">RINGKASAN OPERASIONAL</p><h1>Dashboard</h1><p class="page-subtitle">Pantau kondisi tambak dan aktivitas pakan hari ini.</p></div><a class="button button-primary" href="pencatatan.html" data-role-allow="admin,keeper"><span>＋</span> Catat Pakan</a><a class="button button-primary" href="kolam.html" data-role-allow="owner">＋ Ajukan Kolam</a></section>
+        <div class="notice notice-info" data-mode-notice role="status" hidden></div>
+        <section class="metric-grid" aria-label="Ringkasan data tambak">
+          <article class="metric-card"><div class="metric-top"><span>Total Kolam Aktif</span><span class="metric-icon icon-blue">◉</span></div><div class="metric-value" data-total-pools>—</div><div class="metric-foot"><span class="metric-dot"></span>Kolam terdaftar</div></article>
+          <article class="metric-card"><div class="metric-top"><span>Pakan Hari Ini</span><span class="metric-icon icon-teal">⌁</span></div><div class="metric-value"><span data-feed-total>—</span><small>kg</small></div><div class="metric-foot">Total pakan diberikan</div></article>
+          <article class="metric-card"><div class="metric-top"><span>Rata-rata Konsumsi</span><span class="metric-icon icon-purple">⌁</span></div><div class="metric-value"><span data-consumption>—</span><small>%</small></div><div class="metric-foot">Dari catatan hari ini</div></article>
+          <article class="metric-card"><div class="metric-top"><span>Perlu Dipantau</span><span class="metric-icon icon-amber">!</span></div><div class="metric-value" data-alert-count>—</div><div class="metric-foot">Kolam berstatus waspada</div></article>
         </section>
-
-        <!-- FITUR LAMA: PENCATATAN MANUAL (UTUH SEPERTI ASLI) -->
-        <section id="pemantauan">
-            <h2>Data Pemantauan Harian</h2>
-
-            <div class="form-catat">
-                <h3 style="margin-top: 0;">Catat Data Pakan & Kondisi Kolam</h3>
-                <div id="errorSummary" class="error-summary" aria-live="polite">
-                    <strong>Perhatian:</strong> Mohon periksa kembali input yang bermasalah di bawah.
-                </div>
-                <form id="formTambahData" novalidate>
-                    <div class="form-group">
-                        <label for="inputTanggal">Tanggal Pencatatan *</label>
-                        <input type="date" id="inputTanggal" name="tanggal" required aria-describedby="errorTanggal">
-                        <small id="errorTanggal" class="error-text" aria-live="polite"></small>
-                    </div>
-                    <div class="form-group">
-                        <label for="inputDiberi">Pakan Diberikan (kg) *</label>
-                        <input type="number" id="inputDiberi" name="pakanDiberi" min="1" placeholder="Contoh: 50" required aria-describedby="errorDiberi">
-                        <small id="errorDiberi" class="error-text" aria-live="polite"></small>
-                    </div>
-                    <div class="form-group">
-                        <label for="inputSisa">Sisa Pakan (kg) *</label>
-                        <input type="number" id="inputSisa" name="pakanSisa" min="0" placeholder="Contoh: 5" required aria-describedby="errorSisa">
-                        <small id="errorSisa" class="error-text" aria-live="polite"></small>
-                    </div>
-                    <div class="form-group">
-                        <label for="inputKategori">Kategori Kolam *</label>
-                        <select id="inputKategori" name="kategori" required aria-describedby="errorKategori">
-                            <option value="">-- Pilih Kolam Tambak --</option>
-                            <option value="Kolam A - Udang Vaname">Kolam A - Udang Vaname</option>
-                            <option value="Kolam B - Ikan Bandeng">Kolam B - Ikan Bandeng</option>
-                            <option value="Kolam C - Campuran">Kolam C - Campuran</option>
-                        </select>
-                        <small id="errorKategori" class="error-text" aria-live="polite"></small>
-                    </div>
-                    <div style="display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; margin-bottom: 5px;">
-                        <input type="checkbox" id="inputSetuju" name="setuju" required aria-describedby="errorSetuju" style="width: auto; margin: 0; cursor: pointer;">
-                        <label for="inputSetuju" style="margin: 0; font-weight: normal; cursor: pointer;">Saya menyatakan data yang diisi sudah benar dan sesuai kondisi lapangan *</label>
-                    </div>
-                    <small id="errorSetuju" class="error-text" aria-live="polite" style="display: block; margin-bottom: 15px;"></small>
-
-                    <button type="submit" class="btn-submit">Simpan & Validasi Catatan</button>
-                </form>
-            </div>
-
-            <div class="toolbar toolbar-harian" aria-label="Filter Data Tambak">
-                <div class="toolbar-field">
-                    <label for="search">Cari Status/Tanggal:</label>
-                    <input id="search" type="search" placeholder="Ketik 'Waspada' atau tanggal...">
-                </div>
-                <div class="toolbar-field toolbar-field-limit">
-                    <label for="limit">Tampilkan:</label>
-                    <select id="limit">
-                        <option value="2">2 Hari</option>
-                        <option value="4">4 Hari</option>
-                        <option value="6">6 Hari</option>
-                        <option value="10">10 Hari</option>
-                    </select>
-                </div>
-            </div>
-
-            <div id="detail-area">
-                <h3>Laporan Rinci Tambak</h3>
-                <p id="detail-teks"></p>
-            </div>
-            <div id="daftar-tambak" aria-live="polite">
-                <!-- Card data tambak render di sini -->
-            </div>
+        <section class="dashboard-grid">
+          <article class="panel chart-panel"><div class="panel-heading"><div><h2>Perkembangan Pakan</h2><p>Pakan diberikan dan sisa pakan · 7 hari terakhir</p></div><span class="chart-legend"><i></i>Diberikan <i class="legend-left"></i>Sisa</span></div><div class="chart-canvas-wrap"><canvas id="feed-chart" aria-label="Grafik tren pakan diberikan dan sisa pakan selama tujuh hari"></canvas></div><p class="chart-error" data-chart-error role="status" hidden></p></article>
+          <article class="panel health-panel"><div class="panel-heading"><div><h2>Status Kesehatan Kolam</h2><p>Ringkasan kondisi kolam terkini</p></div><a class="text-link" data-role-allow="admin,owner" href="kolam.html">Lihat semua <span>→</span></a></div><div class="health-summary"><div class="health-ring"><strong data-health-percent>—<small>%</small></strong><span>kondisi baik</span></div><div class="health-key"><div><i class="key-dot key-good"></i><span>Optimal</span><b data-optimal-count>0</b></div><div><i class="key-dot key-watch"></i><span>Waspada</span><b data-watch-count>0</b></div><div><i class="key-dot key-critical"></i><span>Kritis</span><b data-critical-count>0</b></div></div></div><div class="health-note"><span>✓</span> Data diperbarui berdasarkan pencatatan terakhir.</div></article>
         </section>
-
-        <!-- DASHBOARD KUALITAS AIR -->
-        <section id="dashboard-api">
-            <h2>Dashboard Kualitas Air</h2>
-            
-            <div class="toolbar" aria-label="Filter Data API">
-                <label for="search-api">Cari Kolam / Status:</label>
-                <input id="search-api" type="search" placeholder="Ketik 'Kritis' atau nama kolam..." style="width: 100%; max-width: 300px; padding: 8px; border-radius: 4px; border: 1px solid #ccc;">
-            </div>
-            <div id="loading-api" class="loading-state" role="status">Memuat data kualitas air...</div>
-            <div id="error-box-api" class="error-box-api" role="alert">
-                <p id="error-message-api"></p>
-                <button id="retry-button-api" type="button">Coba Lagi</button>
-            </div>
-
-            <!-- Kartu data API otomatis masuk ke kontainer ini lewat JavaScript -->
-            <div id="data-list-api" class="horizontal-slider water-slider" aria-live="polite"></div>
-        </section>
-
-        <!-- PEMANTAUAN CCTV -->
-        <section id="pemantauan-cctv">
-            <h2>Pemantauan CCTV</h2>
-            <div class="cctv-grid" aria-label="Daftar kamera CCTV">
-                <div class="cctv-slide-box">
-                    <div class="cctv-badge">COMING SOON</div>
-                    <p style="margin: 0; font-size: 0.9rem;">🎥 CCTV 1 (Area Pakan)</p>
-                </div>
-
-                <div class="cctv-slide-box">
-                    <div class="cctv-badge">COMING SOON</div>
-                    <p style="margin: 0; font-size: 0.9rem;">🎥 CCTV 2 (Pompa Air)</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- BERITA TERKINI YANG DIMINTA -->
-        <section id="berita">
-            <h2>Berita & Info Pesisir</h2>
-            <div class="cards">
-                <div class="card" style="padding: 0; overflow: hidden;">
-                    <div class="news-image" style="background: url('https://images.unsplash.com/photo-1590089415225-401ed6f9db8e?auto=format&fit=crop&w=600&q=80') center/cover;"></div>
-                    <div class="news-content">
-                        <span class="news-date">4 Nov 2026</span>
-                        <h3 style="font-size: 1.1rem; margin-top: 5px;">Waspada Virus Musim Hujan</h3>
-                        <p>Perubahan suhu drastis akibat curah hujan tinggi dapat memicu stres pada udang vaname.</p>
-                    </div>
-                </div>
-                <div class="card" style="padding: 0; overflow: hidden;">
-                    <div class="news-image" style="background: url('https://images.unsplash.com/photo-1524313589886-074fc026a31f?auto=format&fit=crop&w=600&q=80') center/cover;"></div>
-                    <div class="news-content">
-                        <span class="news-date">2 Nov 2026</span>
-                        <h3 style="font-size: 1.1rem; margin-top: 5px;">Fermentasi Pakan Bandeng</h3>
-                        <p>Menghemat biaya operasional tambak dengan memanfaatkan probiotik lokal untuk sisa pakan.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FITUR ASLI YANG KEMBALI -->
-        <section id="ringkasan-fitur">
-            <h2>Ringkasan Fitur</h2>
-            <div class="cards">
-                <div class="card">
-                    <h3>Deteksi Dini</h3>
-                    <p>Notifikasi otomatis saat konsumsi pakan menurun signifikan.</p>
-                </div>
-                <div class="card">
-                    <h3>Dashboard &amp; Grafik</h3>
-                    <p>Pantau tren konsumsi pakan dari waktu ke waktu.</p>
-                </div>
-                <div class="card">
-                    <h3>Info Penyakit</h3>
-                    <p>Kenali gejala dan penanganan penyakit umum tambak.</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="cara-kerja">
-            <h2>Cara Kerja</h2>
-            <ol>
-                <li>Penjaga tambak mencatat jumlah pakan yang diberikan setiap hari.</li>
-                <li>Penjaga tambak mencatat sisa pakan yang tidak dimakan.</li>
-                <li>Sistem menghitung otomatis persentase pakan yang dimakan.</li>
-                <li>Sistem membandingkan dengan rata-rata hari-hari sebelumnya.</li>
-                <li>Jika terjadi penurunan signifikan, sistem mengirim notifikasi ke pemilik tambak.</li>
-            </ol>
-        </section>
-
-        <section id="kontak">
-            <h2>Kontak &amp; Masukan</h2>
-            <form>
-                <label for="nama">Nama</label>
-                <input id="nama" name="nama" type="text" required>
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" required>
-                <label for="pesan">Pesan atau Masukan</label>
-                <textarea id="pesan" name="pesan" rows="4" required></textarea>
-                <button type="submit">Kirim</button>
-            </form>
-        </section>
+        <section class="panel table-panel"><div class="panel-heading"><div><h2>Pemantauan Kolam</h2><p>Kondisi dan penggunaan pakan terbaru</p></div><a class="button button-outline button-small" href="kolam.html" data-role-allow="admin,owner">Lihat semua kolam <span>→</span></a></div><div class="table-scroll"><table><thead><tr><th>Nama Kolam</th><th>Komoditas</th><th>Pakan Hari Ini</th><th>Konsumsi</th><th>Status</th><th></th></tr></thead><tbody data-dashboard-pools><tr><td colspan="6" class="empty-cell">Memuat data kolam...</td></tr></tbody></table></div></section>
+        <footer class="footer"><span>© 2026 SiJaga Tambak · Tarakan</span><span>Menjaga tambak, menjaga masa depan.</span></footer>
+      </div>
     </main>
-
-    <footer>
-        <p>&copy; 2026 SiJaga Tambak</p>
-        <p>Hubungi kami lewat <a href="https://wa.me/6282350125251">WhatsApp Penjaga Tambak</a></p>
-    </footer>
-    
-    <script type="module" src="js/app.js"></script>
+  </div>
 </body>
 </html>
