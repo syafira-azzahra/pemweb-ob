@@ -1,11 +1,12 @@
 export const APP_CONFIG = Object.freeze({
-  apiEnabled: false,
+  apiEnabled: true,
   apiBaseUrl: "./api",
   adminWhatsApp: "6282350125251",
   endpoints: Object.freeze({
     pools: "pools.php",
     logs: "logs.php",
     poolRequests: "pool-requests.php",
+    announcements: "announcements.php",
     login: "auth.php"
   }),
   storageKeys: Object.freeze({

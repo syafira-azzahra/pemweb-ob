@@ -2,82 +2,62 @@
 declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/src/Database.php';
-require_once dirname(__DIR__) . '/src/Repositories/LogRepository.php';
-
+require_once dirname(__DIR__) . '/src/AuthHelper.php';
 header('Content-Type: application/json; charset=utf-8');
-
-function sendError(int $status, string $code, string $message, array $fields = []): void {
-    http_response_code($status);
-    echo json_encode([
-        'success' => false,
-        'error' => [
-            'code' => $code,
-            'message' => $message,
-            'fields' => $fields
-        ]
-    ]);
-    exit;
-}
-
-function validateInput(array $input): array {
-    $errors = [];
-    $kolamId = filter_var($input['kolam_id'] ?? null, FILTER_VALIDATE_INT);
-    $tanggal = trim((string)($input['tanggal'] ?? ''));
-    $pakan = filter_var($input['pakan_diberikan'] ?? null, FILTER_VALIDATE_FLOAT);
-    $sisa = filter_var($input['sisa_pakan'] ?? null, FILTER_VALIDATE_FLOAT);
-
-    if ($kolamId === false || $kolamId <= 0) $errors['kolam_id'] = 'Kolam wajib dipilih';
-    if ($tanggal === '') $errors['tanggal'] = 'Tanggal wajib diisi';
-    if ($pakan === false || $pakan < 0) $errors['pakan_diberikan'] = 'Jumlah pakan tidak valid (minimal 0)';
-    if ($sisa === false || $sisa < 0) $errors['sisa_pakan'] = 'Sisa pakan tidak valid (minimal 0)';
-
-    if (!empty($errors)) {
-        sendError(422, 'VALIDATION_ERROR', 'Input data tidak valid', $errors);
-    }
-
-    return [
-        'kolam_id' => $kolamId,
-        'tanggal' => $tanggal,
-        'pakan_diberikan' => $pakan,
-        'sisa_pakan' => $sisa
-    ];
-}
 
 try {
     $pdo = Database::connect();
-    $repo = new LogRepository($pdo);
     $method = $_SERVER['REQUEST_METHOD'];
     $id = isset($_GET['id']) ? (int)$_GET['id'] : null;
 
     if ($method === 'GET') {
-        if ($id) {
-            $item = $repo->find($id);
-            if (!$item) sendError(404, 'NOT_FOUND', 'Data pencatatan tidak ditemukan');
-            echo json_encode(['success' => true, 'data' => $item]);
-        } else {
-            $filterKolam = isset($_GET['kolam_id']) ? (int)$_GET['kolam_id'] : null;
-            echo json_encode(['success' => true, 'data' => $repo->all($filterKolam)]);
-        }
+        requireLogin(); // <-- Semua role login boleh lihat
+        $sql = 'SELECT p.id, p.kolam_id AS poolId, k.nama_kolam AS poolName, p.tanggal AS date, 
+                       p.pakan_diberikan AS feedGiven, p.sisa_pakan AS feedLeft
+                FROM pencatatan p
+                JOIN kolam k ON k.id = p.kolam_id
+                ORDER BY p.tanggal DESC, p.id DESC';
+        echo json_encode(['success' => true, 'data' => $pdo->query($sql)->fetchAll()]);
+
     } elseif ($method === 'POST') {
-        $raw = json_decode(file_get_contents('php://input'), true) ?? $_POST;
-        $valid = validateInput($raw);
-        $newId = $repo->create($valid);
-        http_response_code(201);
-        echo json_encode(['success' => true, 'data' => $repo->find($newId)]);
-    } elseif ($method === 'PUT' || $method === 'PATCH') {
-        if (!$id || !$repo->find($id)) sendError(404, 'NOT_FOUND', 'Data yang akan diubah tidak ditemukan');
+        requireRole(['admin', 'keeper']); // <-- Hanya admin & keeper boleh tambah
         $raw = json_decode(file_get_contents('php://input'), true) ?? [];
-        $valid = validateInput($raw);
-        $repo->update($id, $valid);
-        echo json_encode(['success' => true, 'data' => $repo->find($id)]);
+        $poolId = (int)($raw['poolId'] ?? 0);
+        $date = trim((string)($raw['date'] ?? ''));
+        $feedGiven = (float)($raw['feedGiven'] ?? 0);
+        $feedLeft = (float)($raw['feedLeft'] ?? 0);
+
+        if ($poolId <= 0 || $date === '' || $feedGiven <= 0 || $feedLeft < 0 || $feedLeft > $feedGiven) {
+            http_response_code(422);
+            echo json_encode(['success' => false, 'message' => 'Data pencatatan pakan tidak valid']);
+            exit;
+        }
+
+        $stmt = $pdo->prepare('INSERT INTO pencatatan (kolam_id, tanggal, pakan_diberikan, sisa_pakan) VALUES (:poolId, :date, :feedGiven, :feedLeft)');
+        $stmt->execute(compact('poolId', 'date', 'feedGiven', 'feedLeft'));
+        http_response_code(201);
+        echo json_encode(['success' => true, 'id' => (int)$pdo->lastInsertId()]);
+
+    } elseif ($method === 'PUT') {
+        requireRole(['admin', 'keeper']); // <-- Hanya admin & keeper boleh edit
+        $raw = json_decode(file_get_contents('php://input'), true) ?? [];
+        $stmt = $pdo->prepare('UPDATE pencatatan SET kolam_id = :poolId, tanggal = :date, pakan_diberikan = :feedGiven, sisa_pakan = :feedLeft WHERE id = :id');
+        $stmt->execute([
+            'id' => $id,
+            'poolId' => (int)$raw['poolId'],
+            'date' => $raw['date'],
+            'feedGiven' => (float)$raw['feedGiven'],
+            'feedLeft' => (float)$raw['feedLeft']
+        ]);
+        echo json_encode(['success' => true]);
+
     } elseif ($method === 'DELETE') {
-        if (!$id || !$repo->find($id)) sendError(404, 'NOT_FOUND', 'Data yang akan dihapus tidak ditemukan');
-        $repo->delete($id);
+        requireRole(['admin']); // <-- Hanya admin boleh hapus
+        $stmt = $pdo->prepare('DELETE FROM pencatatan WHERE id = :id');
+        $stmt->execute(['id' => $id]);
         http_response_code(204);
-    } else {
-        sendError(405, 'METHOD_NOT_ALLOWED', 'Metode HTTP tidak didukung');
     }
 } catch (Throwable $e) {
-    // Error internal disembunyikan dari client sesuai prinsip keamanan modul
-    sendError(500, 'INTERNAL_ERROR', 'Terjadi kesalahan internal pada server');
+    http_response_code(500);
+    echo json_encode(['success' => false, 'message' => 'Terjadi kesalahan pada server pencatatan']);
 }
