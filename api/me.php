@@ -9,7 +9,6 @@ requireLogin();
 
 try {
     $pdo = Database::connect();
-    // Hanya mengambil kolom aman (tanpa kolom password_hash)
     $stmt = $pdo->prepare('SELECT id, nama, email, role, created_at FROM users WHERE id = :id LIMIT 1');
     $stmt->execute(['id' => $_SESSION['user_id']]);
     $user = $stmt->fetch();
@@ -22,6 +21,7 @@ try {
 
     echo json_encode([
         'success' => true,
+        'csrf_token' => getCsrfToken(),
         'user' => $user
     ]);
 } catch (Throwable $e) {

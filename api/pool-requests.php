@@ -9,6 +9,7 @@ try {
     $pdo = Database::connect();
     $method = $_SERVER['REQUEST_METHOD'];
     $id = isset($_GET['id']) ? (int)$_GET['id'] : null;
+    verifyCsrfToken();
 
     if ($method === 'GET') {
         requireRole(['admin']); // <-- Hanya admin yang meninjau daftar pengajuan

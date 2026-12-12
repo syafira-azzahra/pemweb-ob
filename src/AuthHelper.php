@@ -12,6 +12,29 @@ function startSecureSession(): void {
         'samesite' => 'Lax',
     ]);
     session_start();
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+}
+
+function getCsrfToken(): string {
+    startSecureSession();
+    return $_SESSION['csrf_token'];
+}
+
+function verifyCsrfToken(): void {
+    startSecureSession();
+    $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+    if (in_array($method, ['GET', 'HEAD', 'OPTIONS'], true)) {
+        return;
+    }
+    $headerToken = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
+    $sessionToken = $_SESSION['csrf_token'] ?? '';
+    if ($sessionToken === '' || !hash_equals($sessionToken, $headerToken)) {
+        http_response_code(403);
+        echo json_encode(['success' => false, 'error' => 'CSRF token tidak valid atau hilang (403 Forbidden)']);
+        exit;
+    }
 }
 
 function requireLogin(): void {
