@@ -1,37 +1,186 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Catat konsumsi pakan harian kolam SiJaga Tambak.">
   <title>Pencatatan Pakan · SiJaga Tambak</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/app.css"><script type="module" src="js/pages/pencatatan.js"></script>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <link rel="stylesheet" href="css/app.css?v=12">
+  <script type="module" src="js/pages/pencatatan.js"></script>
 </head>
 <body data-page="logs">
   <div class="app-shell">
     <aside class="sidebar" id="sidebar" aria-label="Navigasi aplikasi">
       <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.png" alt="Logo SiJaga Tambak"></a>
-      <div class="nav-caption">MENU UTAMA</div><nav class="side-nav">
-        <a class="nav-link" href="index.html"><span class="nav-icon">▦</span>Dashboard</a>
-        <a class="nav-link" data-role-allow="admin,owner" href="kolam.html"><span class="nav-icon">◉</span>Data Kolam</a>
-        <a class="nav-link active" href="pencatatan.html" aria-current="page"><span class="nav-icon">≋</span>Pencatatan Pakan</a>
-        <a class="nav-link" href="berita.html"><span class="nav-icon">◷</span>Berita & Cuaca</a>
+      <div class="nav-caption">MENU UTAMA</div>
+      <nav class="side-nav">
+        <a class="nav-link" href="index.html"><span class="nav-icon"><i class="ph-duotone ph-squares-four" style="font-size:1.2rem;"></i></span>Dashboard</a>
+        <a class="nav-link" data-role-allow="admin,owner" href="kolam.html"><span class="nav-icon"><i class="ph-duotone ph-fish-simple" style="font-size:1.2rem;"></i></span>Data Kolam</a>
+        <a class="nav-link active" href="pencatatan.html" aria-current="page"><span class="nav-icon"><i class="ph-duotone ph-waves" style="font-size:1.2rem;"></i></span>Pencatatan Pakan</a>
+        <a class="nav-link" href="berita.html"><span class="nav-icon"><i class="ph-duotone ph-cloud-sun" style="font-size:1.2rem;"></i></span>Berita &amp; Cuaca</a>
+        <a class="nav-link" href="index.html#cctv-section"><span class="nav-icon"><i class="ph-duotone ph-security-camera" style="font-size:1.2rem;"></i></span><span>CCTV Kolam</span><small style="margin-left:auto;font-size:0.65rem;background:rgba(245,158,11,0.18);color:#d97706;padding:2px 7px;border-radius:999px;font-weight:700;">Soon</small></a>
       </nav>
-      <div class="sidebar-bottom"><div class="help-card"><span class="help-icon"></span><strong>Butuh bantuan?</strong><p>Hubungi tim pengelola tambak.</p><a href="mailto:info@sijagatambak.local">Hubungi kami <span>↗</span></a></div><div class="profile-button"><span class="avatar">ST</span><span class="profile-copy"><strong data-current-user>Pengguna</strong><small data-current-role>Role</small></span><button class="logout-button" type="button" data-logout aria-label="Keluar">↪</button></div></div>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <span class="help-icon"><i class="ph-duotone ph-headset" style="font-size:1.35rem;color:var(--accent-primary);"></i></span>
+          <strong>Butuh bantuan?</strong>
+          <p>Hubungi tim pengelola tambak.</p>
+          <a href="https://wa.me/6282350125251?text=Halo%20Admin%20SiJaga%20Tambak%2C%20saya%20membutuhkan%20bantuan%20terkait%20operasional%20tambak." target="_blank" rel="noopener noreferrer">Hubungi kami <span>↗</span></a>
+        </div>
+        <div class="profile-button">
+          <span class="avatar">ST</span>
+          <span class="profile-copy"><strong data-current-user>Pengguna</strong><small data-current-role>Role</small></span>
+          <button class="logout-button" type="button" data-logout aria-label="Keluar"><i class="ph-bold ph-sign-out"></i></button>
+        </div>
+      </div>
     </aside>
     <div class="sidebar-scrim" data-close-menu></div>
-    <main class="main-area"><header class="topbar"><button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="sidebar"><span></span><span></span><span></span></button><div class="breadcrumb"><span>Halaman</span><b>/</b><strong>Pencatatan Pakan</strong></div><div class="topbar-actions"><span class="today-label" data-today></span><span class="role-pill" data-current-role></span><button class="logout-button logout-top" type="button" data-logout>Keluar</button></div></header>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="sidebar"><span></span><span></span><span></span></button>
+        <div class="breadcrumb"><span>Halaman</span><b>/</b><strong>Pencatatan Pakan</strong></div>
+        <div class="topbar-actions">
+          <span class="today-label" data-today></span>
+          <span class="role-pill" data-current-role></span>
+          <button class="logout-button logout-top" type="button" data-logout>Keluar</button>
+        </div>
+      </header>
       <div class="content">
-        <section class="page-heading"><div><p class="eyebrow">LOGISTIK PAKAN</p><h1>Pencatatan Pakan</h1><p class="page-subtitle">Catat pemberian pakan dan pantau tingkat konsumsinya.</p></div></section>
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">LOGISTIK PAKAN</p>
+            <h1>Pencatatan Pakan</h1>
+            <p class="page-subtitle">Catat pemberian pakan dan pantau tingkat konsumsinya.</p>
+          </div>
+        </section>
+
         <div class="notice notice-info" data-mode-notice role="status" hidden></div>
-        <section class="log-layout"><article class="panel form-panel"><div class="panel-heading"><div><h2 data-log-form-title>Tambah Catatan Harian</h2><p data-log-form-description>Isi data sesuai kondisi aktual di lapangan.</p></div><span class="form-step">01 <i>/ 01</i></span></div><form data-log-form novalidate><p class="form-feedback" data-log-feedback role="alert"></p><p class="notice notice-info owner-log-hint" data-owner-log-hint hidden>Pemilik Tambak dapat melihat laporan pakan dan menambahkan kolam dari pilihan kategori berikut.</p><input type="hidden" name="id"><div class="form-grid"><div class="field"><label for="log-pool">Kategori Kolam <span>*</span></label><select id="log-pool" name="poolId" required><option value="">Pilih kolam</option><option value="__add_pool__">＋ Tambah Kolam Baru...</option></select><small class="field-error" data-error="poolId"></small></div><div class="field" data-role-allow="admin,keeper"><label for="log-date">Tanggal pencatatan <span>*</span></label><input id="log-date" name="date" type="date" required><small class="field-error" data-error="date"></small></div><div class="field" data-role-allow="admin,keeper"><label for="log-given">Pakan diberikan <span>*</span></label><div class="input-unit"><input id="log-given" name="feedGiven" type="number" min="0.1" step="0.1" placeholder="Contoh: 25" required><span>kg</span></div><small class="field-error" data-error="feedGiven"></small></div><div class="field" data-role-allow="admin,keeper"><label for="log-left">Sisa pakan <span>*</span></label><div class="input-unit"><input id="log-left" name="feedLeft" type="number" min="0" step="0.1" placeholder="Contoh: 2.5" required><span>kg</span></div><small class="field-error" data-error="feedLeft"></small></div></div><div class="consumption-preview" data-consumption-preview data-role-allow="admin,keeper"><span class="preview-icon">↗</span><span><strong>Perkiraan konsumsi</strong><small>Masukkan jumlah pakan untuk melihat estimasi.</small></span><b data-preview-value>—</b></div><div class="form-actions" data-role-allow="admin,keeper"><button class="button button-primary" type="submit" data-log-submit><span>＋</span> Simpan Catatan</button><button class="button button-outline" type="reset">Reset Form</button><button class="button button-outline" type="button" data-cancel-edit hidden>Batal Edit</button></div><p class="required-note" data-role-allow="admin,keeper"><span>*</span> Wajib diisi. Sisa pakan tidak boleh melebihi pakan yang diberikan.</p></form></article>
-        <aside class="panel tip-panel"><div class="tip-icon">✦</div><h2>Tips Pencatatan</h2><p>Pencatatan yang konsisten membantu mendeteksi perubahan nafsu makan lebih awal.</p><ul><li>Catat pada waktu yang sama setiap hari.</li><li>Pastikan jumlah pakan dalam satuan kilogram.</li><li>Periksa sisa pakan sebelum mengisi data.</li></ul><div class="tip-alert"><strong>Perlu diperhatikan</strong><span>Penurunan konsumsi dapat menjadi tanda awal gangguan kesehatan kolam.</span></div></aside></section>
-        <section class="panel table-panel log-table-panel"><div class="panel-heading panel-heading-wrap"><div><h2>Riwayat Pencatatan</h2><p>Catatan pakan harian dari seluruh kolam</p></div><label class="search-field"><span>⌕</span><input type="search" placeholder="Cari nama kolam..." aria-label="Cari catatan" data-log-search></label></div><div class="table-scroll"><table><thead><tr><th>Tanggal</th><th>Nama Kolam</th><th>Pakan Diberikan</th><th>Sisa Pakan</th><th>Konsumsi</th><th>Status</th><th>Aksi</th></tr></thead><tbody data-log-rows><tr><td colspan="7" class="empty-cell">Memuat riwayat...</td></tr></tbody></table></div><div class="table-footer"><span data-log-count>0 catatan</span><span>Terbaru ditampilkan lebih dahulu</span></div></section>
+
+        <section class="log-layout">
+          <article class="panel form-panel">
+            <div class="panel-heading">
+              <div><h2 data-log-form-title>Tambah Catatan Harian</h2><p data-log-form-description>Isi data sesuai kondisi aktual di lapangan.</p></div>
+              <span class="form-step">01 <i>/ 01</i></span>
+            </div>
+            <form data-log-form novalidate>
+              <p class="form-feedback" data-log-feedback role="alert"></p>
+              <p class="notice notice-info owner-log-hint" data-owner-log-hint hidden>Pemilik Tambak dapat melihat laporan pakan dan menambahkan kolam dari pilihan kategori berikut.</p>
+              <input type="hidden" name="id">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="log-pool">Kategori Kolam <span>*</span></label>
+                  <select id="log-pool" name="poolId" required>
+                    <option value="">Pilih kolam</option>
+                    <option value="__add_pool__">＋ Tambah Kolam Baru...</option>
+                  </select>
+                  <small class="field-error" data-error="poolId"></small>
+                </div>
+                <div class="field" data-role-allow="admin,keeper">
+                  <label for="log-date">Tanggal pencatatan <span>*</span></label>
+                  <input id="log-date" name="date" type="date" required>
+                  <small class="field-error" data-error="date"></small>
+                </div>
+                <div class="field" data-role-allow="admin,keeper">
+                  <label for="log-given">Pakan diberikan <span>*</span></label>
+                  <div class="input-unit"><input id="log-given" name="feedGiven" type="number" min="0.1" step="0.1" placeholder="Contoh: 25" required><span>kg</span></div>
+                  <small class="field-error" data-error="feedGiven"></small>
+                </div>
+                <div class="field" data-role-allow="admin,keeper">
+                  <label for="log-left">Sisa pakan <span>*</span></label>
+                  <div class="input-unit"><input id="log-left" name="feedLeft" type="number" min="0" step="0.1" placeholder="Contoh: 2.5" required><span>kg</span></div>
+                  <small class="field-error" data-error="feedLeft"></small>
+                </div>
+              </div>
+
+              <div class="consumption-preview" data-consumption-preview data-role-allow="admin,keeper">
+                <span class="preview-icon"><i class="ph-duotone ph-trend-up" style="font-size:1.3rem;color:var(--accent-primary);"></i></span>
+                <span><strong>Perkiraan konsumsi</strong><small>Masukkan jumlah pakan untuk melihat estimasi.</small></span>
+                <b data-preview-value>—</b>
+              </div>
+
+              <div class="form-actions" data-role-allow="admin,keeper">
+                <button class="button button-primary" type="submit" data-log-submit><i class="ph-bold ph-floppy-disk"></i> Simpan Catatan</button>
+                <button class="button button-outline" type="reset">Reset Form</button>
+                <button class="button button-outline" type="button" data-cancel-edit hidden>Batal Edit</button>
+              </div>
+              <p class="required-note" data-role-allow="admin,keeper"><span>*</span> Wajib diisi. Sisa pakan tidak boleh melebihi pakan yang diberikan.</p>
+            </form>
+          </article>
+
+          <aside class="panel tip-panel">
+            <div class="tip-icon"><i class="ph-duotone ph-lightbulb" style="font-size:1.35rem;color:var(--accent-primary);"></i></div>
+            <h2>Tips Pencatatan</h2>
+            <p>Pencatatan yang konsisten membantu mendeteksi perubahan nafsu makan lebih awal.</p>
+            <ul>
+              <li>Catat pada waktu yang sama setiap hari.</li>
+              <li>Pastikan jumlah pakan dalam satuan kilogram.</li>
+              <li>Periksa sisa pakan sebelum mengisi data.</li>
+            </ul>
+            <div class="tip-alert">
+              <strong>Perlu diperhatikan</strong>
+              <span>Penurunan konsumsi dapat menjadi tanda awal gangguan kesehatan kolam.</span>
+            </div>
+          </aside>
+        </section>
+
+        <section class="panel table-panel log-table-panel">
+          <div class="panel-heading panel-heading-wrap">
+            <div><h2>Riwayat Pencatatan</h2><p>Catatan pakan harian dari seluruh kolam</p></div>
+            <label class="search-field"><i class="ph-bold ph-magnifying-glass" style="color:var(--text-muted);"></i><input type="search" placeholder="Cari nama kolam..." aria-label="Cari catatan" data-log-search></label>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Tanggal</th><th>Nama Kolam</th><th>Pakan Diberikan</th><th>Sisa Pakan</th><th>Konsumsi</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody data-log-rows><tr><td colspan="7" class="empty-cell">Memuat riwayat...</td></tr></tbody>
+            </table>
+          </div>
+          <div class="table-footer"><span data-log-count>0 catatan</span><span>Terbaru ditampilkan lebih dahulu</span></div>
+        </section>
+
         <footer class="footer"><span>© 2026 SiJaga Tambak · Tambak Laut, Tarakan</span><span>Menjaga tambak, menjaga masa depan.</span></footer>
       </div>
     </main>
   </div>
-  <dialog class="modal" data-add-pool-dialog aria-labelledby="add-pool-title"><form class="modal-card" data-add-pool-form novalidate><div class="modal-heading"><div><p class="eyebrow" data-add-pool-eyebrow>DATA TAMBAK</p><h2 id="add-pool-title" data-add-pool-title>Tambah Kolam Baru</h2></div><button type="button" class="icon-button modal-close" aria-label="Tutup" data-close-add-pool>×</button></div><p class="page-subtitle" data-add-pool-description></p><p class="form-feedback" data-add-pool-feedback role="alert"></p><div class="field"><label for="new-pool-name">Nama kolam <span>*</span></label><input id="new-pool-name" name="name" type="text" maxlength="100" placeholder="Contoh: Kolam Epsilon" required><small class="field-error" data-error="name"></small></div><div class="field"><label for="new-pool-commodity">Jenis komoditas <span>*</span></label><select id="new-pool-commodity" name="commodity" required><option value="">Pilih komoditas</option><option>Udang Vaname</option><option>Ikan Bandeng</option><option>Campuran</option></select><small class="field-error" data-error="commodity"></small></div><div class="field" data-request-note-field hidden><label for="new-pool-note">Pesan untuk Admin <span>*</span></label><textarea id="new-pool-note" name="note" rows="3" maxlength="300" placeholder="Jelaskan pengajuan kolam baru" required></textarea><small class="field-error" data-error="note"></small></div><div class="modal-actions"><button type="button" class="button button-outline" data-close-add-pool>Batal</button><button type="submit" class="button button-primary" data-add-pool-submit>Kirim</button></div><a class="button button-outline whatsapp-link" data-whatsapp-link target="_blank" rel="noopener noreferrer" hidden>Hubungi Admin via WhatsApp</a></form></dialog>
+
+  <dialog class="modal" data-add-pool-dialog aria-labelledby="add-pool-title">
+    <form class="modal-card" data-add-pool-form novalidate>
+      <div class="modal-heading">
+        <div><p class="eyebrow" data-add-pool-eyebrow>DATA TAMBAK</p><h2 id="add-pool-title" data-add-pool-title>Tambah Kolam Baru</h2></div>
+        <button type="button" class="icon-button modal-close" aria-label="Tutup" data-close-add-pool><i class="ph-bold ph-x"></i></button>
+      </div>
+      <p class="page-subtitle" data-add-pool-description></p>
+      <p class="form-feedback" data-add-pool-feedback role="alert"></p>
+      <div class="field">
+        <label for="new-pool-name">Nama kolam <span>*</span></label>
+        <input id="new-pool-name" name="name" type="text" maxlength="100" placeholder="Contoh: Kolam Epsilon" required>
+        <small class="field-error" data-error="name"></small>
+      </div>
+      <div class="field">
+        <label for="new-pool-commodity">Jenis komoditas <span>*</span></label>
+        <select id="new-pool-commodity" name="commodity" required>
+          <option value="">Pilih komoditas</option>
+          <option>Udang Vaname</option>
+          <option>Ikan Bandeng</option>
+          <option>Campuran</option>
+        </select>
+        <small class="field-error" data-error="commodity"></small>
+      </div>
+      <div class="field" data-request-note-field hidden>
+        <label for="new-pool-note">Pesan untuk Admin <span>*</span></label>
+        <textarea id="new-pool-note" name="note" rows="3" maxlength="300" placeholder="Jelaskan pengajuan kolam baru" required></textarea>
+        <small class="field-error" data-error="note"></small>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="button button-outline" data-close-add-pool>Batal</button>
+        <button type="submit" class="button button-primary" data-add-pool-submit>Kirim</button>
+      </div>
+      <a class="button button-outline whatsapp-link" data-whatsapp-link target="_blank" rel="noopener noreferrer" hidden>Hubungi Admin via WhatsApp</a>
+    </form>
+  </dialog>
 </body>
 </html>

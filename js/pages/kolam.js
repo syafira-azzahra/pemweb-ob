@@ -28,11 +28,28 @@ function renderPools() {
   document.querySelector("[data-milkfish-count]").textContent = pools.filter((pool) => pool.commodity.toLowerCase().includes("bandeng")).length;
   document.querySelector("[data-pool-count]").textContent = `${filtered.length} kolam`;
   renderRequests();
+
   if (!filtered.length) {
     rows.innerHTML = `<tr><td colspan="5" class="empty-cell">${pools.length ? "Kolam tidak ditemukan." : "Belum ada data kolam. Tambahkan kolam untuk memulai."}</td></tr>`;
     return;
   }
-  rows.innerHTML = filtered.map((pool) => `<tr><td>${escapeHTML(pool.name)}</td><td>${escapeHTML(pool.commodity)}</td><td>${formatDate(pool.createdAt)}</td><td><span class="status status-optimal">Aktif</span></td><td>${role === "admin" ? `<button class="table-action" type="button" data-edit-pool="${escapeHTML(pool.id)}">Edit</button><button class="table-action danger" type="button" data-delete-pool="${escapeHTML(pool.id)}">Hapus</button>` : "—"}</td></tr>`).join("");
+
+  rows.innerHTML = filtered.map((pool) => `
+    <tr>
+      <td><strong>${escapeHTML(pool.name)}</strong></td>
+      <td>${escapeHTML(pool.commodity)}</td>
+      <td>${formatDate(pool.createdAt)}</td>
+      <td><span class="status status-optimal">Aktif</span></td>
+      <td>${
+        role === "admin"
+          ? `<div class="action-btn-group">
+               <button class="action-chip action-chip-edit" type="button" data-edit-pool="${escapeHTML(pool.id)}"><i class="ph-duotone ph-pencil-simple"></i> Edit</button>
+               <button class="action-chip action-chip-danger" type="button" data-delete-pool="${escapeHTML(pool.id)}"><i class="ph-duotone ph-trash"></i> Hapus</button>
+             </div>`
+          : "—"
+      }</td>
+    </tr>
+  `).join("");
 }
 
 function renderRequests() {
@@ -42,7 +59,22 @@ function renderRequests() {
     requestRows.innerHTML = '<tr><td colspan="6" class="empty-cell">Tidak ada pengajuan yang menunggu persetujuan.</td></tr>';
     return;
   }
-  requestRows.innerHTML = pending.map((item) => `<tr><td>${escapeHTML(item.name)}</td><td>${escapeHTML(item.commodity)}</td><td>${escapeHTML(item.requesterRole || item.requester || "Pengguna")}</td><td>${escapeHTML(item.note || "—")}</td><td><span class="status status-waspada">${escapeHTML(item.status)}</span></td><td><button class="table-action" type="button" data-review-request="${escapeHTML(item.id)}" data-review-status="Disetujui">Setujui</button><button class="table-action danger" type="button" data-review-request="${escapeHTML(item.id)}" data-review-status="Ditolak">Tolak</button></td></tr>`).join("");
+
+  requestRows.innerHTML = pending.map((item) => `
+    <tr>
+      <td><strong>${escapeHTML(item.name)}</strong></td>
+      <td>${escapeHTML(item.commodity)}</td>
+      <td>${escapeHTML(item.requesterRole || item.requester || "Pengguna")}</td>
+      <td>${escapeHTML(item.note || "—")}</td>
+      <td><span class="status status-waspada">${escapeHTML(item.status)}</span></td>
+      <td>
+        <div class="action-btn-group">
+          <button class="action-chip action-chip-edit" type="button" data-review-request="${escapeHTML(item.id)}" data-review-status="Disetujui"><i class="ph-bold ph-check"></i> Setujui</button>
+          <button class="action-chip action-chip-danger" type="button" data-review-request="${escapeHTML(item.id)}" data-review-status="Ditolak"><i class="ph-bold ph-x"></i> Tolak</button>
+        </div>
+      </td>
+    </tr>
+  `).join("");
 }
 
 function openForm(pool) {

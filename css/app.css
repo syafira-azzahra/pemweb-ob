@@ -2,3 +2,677 @@
 @import url("./layout.css");
 @import url("./components.css");
 @import url("./pages.css");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap");
+
+/* ==========================================================================
+   SiJaga Tambak — Modern Coastal Agritech Theme System (Light & Dark)
+   ========================================================================== */
+
+:root {
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Mode Terang: Coastal Daylight (Kontras Tinggi, Anti-Nyaru) */
+  --bg-page: #e6eef4;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --border-color: #cbd5e1;
+  --border-subtle: #e2e8f0;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+
+  --accent-primary: #0d9488;
+  --accent-hover: #0f766e;
+  --accent-soft: rgba(13, 148, 136, 0.12);
+  --accent-glow: rgba(13, 148, 136, 0.25);
+
+  --card-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --card-shadow-hover: 0 18px 34px -10px rgba(13, 148, 136, 0.18), 0 6px 14px -4px rgba(15, 23, 42, 0.06);
+  --dot-color: rgba(13, 148, 136, 0.11);
+}
+
+[data-theme="dark"] {
+  /* Mode Gelap: Deep Ocean Night (Nyaman untuk Patroli Malam) */
+  --bg-page: #09131d;
+  --bg-surface: #112030;
+  --bg-subtle: #182b3e;
+  --bg-glass: rgba(17, 32, 48, 0.85);
+  --border-color: #23384e;
+  --border-subtle: #1c2f42;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent-primary: #2dd4bf;
+  --accent-hover: #14b8a6;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --accent-glow: rgba(45, 212, 191, 0.28);
+
+  --card-shadow: 0 10px 28px -6px rgba(2, 6, 23, 0.55), 0 2px 6px rgba(2, 6, 23, 0.35);
+  --card-shadow-hover: 0 20px 38px -10px rgba(45, 212, 191, 0.2), 0 6px 16px rgba(2, 6, 23, 0.5);
+  --dot-color: rgba(45, 212, 191, 0.08);
+}
+
+/* ==========================================================================
+   1. Tipografi & Transisi Global
+   ========================================================================== */
+body {
+  font-family: var(--font-sans) !important;
+  background-color: var(--bg-page) !important;
+  color: var(--text-primary) !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, .brand, .login-visual h1 {
+  font-family: var(--font-display) !important;
+  letter-spacing: -0.02em;
+}
+
+.metric-value,
+.live-pill,
+.coming-soon-badge,
+.form-step,
+.today-label,
+.role-pill,
+.cctv-top,
+.cctv-foot,
+[data-weather-temperature],
+[data-preview-value] {
+  font-family: var(--font-mono) !important;
+}
+
+/* ==========================================================================
+   2. Latar Berdimensi (Ambient Glow + Dot Pattern + Glass Topbar)
+   ========================================================================== */
+.main-area {
+  position: relative;
+  background-color: var(--bg-page) !important;
+  background-image:
+    radial-gradient(circle at 88% 8%, var(--accent-soft) 0%, transparent 42%),
+    radial-gradient(circle at 12% 85%, rgba(2, 132, 199, 0.1) 0%, transparent 45%),
+    radial-gradient(var(--dot-color) 1.25px, transparent 1.25px) !important;
+  background-size: 100% 100%, 100% 100%, 22px 22px !important;
+  transition: background-color 0.3s ease;
+}
+
+.sidebar {
+  background: var(--bg-surface) !important;
+  border-right: 1px solid var(--border-color) !important;
+  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.05);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.topbar {
+  background: var(--bg-glass) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color) !important;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ==========================================================================
+   3. Kontras Warna Teks, Form, & Tabel (Anti-Nyaru)
+   ========================================================================== */
+h1, h2, h3, strong, .metric-value, td {
+  color: var(--text-primary) !important;
+}
+
+.metric-top span:first-child,
+.weather-stats span,
+th,
+label {
+  color: var(--text-secondary) !important;
+}
+
+.page-subtitle,
+.panel-heading p,
+.metric-foot,
+.table-footer,
+.news-card p,
+.news-card-footer,
+.forecast-item span,
+.weather-updated,
+.help-card p,
+.nav-caption,
+.breadcrumb span,
+.footer {
+  color: var(--text-muted) !important;
+}
+
+.eyebrow {
+  color: var(--accent-primary) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em;
+}
+
+/* Form Input & Select */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea,
+.search-field {
+  background-color: var(--bg-subtle) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.search-field:focus-within {
+  border-color: var(--accent-primary) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft) !important;
+  outline: none;
+}
+
+/* Tabel */
+thead th {
+  background-color: var(--bg-subtle) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border-subtle) !important;
+  transition: background-color 0.18s ease;
+}
+
+tbody tr:hover {
+  background-color: var(--accent-soft) !important;
+}
+
+/* ==========================================================================
+   4. Kartu & Panel Berdimensi (Hover Lift + Top Accent)
+   ========================================================================== */
+.panel,
+.metric-card,
+.help-card,
+.tip-alert,
+.consumption-preview,
+.tambak-calendar {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--card-shadow) !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease,
+              background-color 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.metric-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-primary), #0284c7);
+  opacity: 0.85;
+}
+
+.metric-card:hover,
+.news-card:hover,
+.announcement-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-primary) !important;
+  box-shadow: var(--card-shadow-hover) !important;
+}
+
+.metric-icon {
+  background: var(--accent-soft) !important;
+  color: var(--accent-primary) !important;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.metric-card:hover .metric-icon {
+  transform: scale(1.12) rotate(-5deg);
+}
+
+/* ==========================================================================
+   5. Navigasi Sidebar & Tombol
+   ========================================================================== */
+.nav-link {
+  color: var(--text-secondary) !important;
+  font-weight: 500;
+  border-radius: 10px;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover {
+  background: var(--accent-soft) !important;
+  color: var(--accent-primary) !important;
+  transform: translateX(4px);
+}
+
+.nav-link.active {
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.3);
+}
+
+.nav-link.active span,
+.nav-link.active i {
+  color: #ffffff !important;
+}
+
+.button {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.22s ease, background-color 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.button-primary {
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.3);
+}
+
+.button-primary:hover {
+  box-shadow: 0 8px 22px rgba(13, 148, 136, 0.42);
+}
+
+.button-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transition: left 0.55s ease;
+}
+
+.button-primary:hover::after {
+  left: 140%;
+}
+
+.button-outline {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+.button-outline:hover {
+  border-color: var(--accent-primary) !important;
+  color: var(--accent-primary) !important;
+}
+
+/* Tombol Toggle Mode Terang / Gelap */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 36px;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  transition: all 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   6. Area Gelap Khusus: Login Visual & Kartu Cuaca Tarakan
+   ========================================================================== */
+.login-visual,
+.weather-current {
+  background: linear-gradient(135deg, #082f3c 0%, #0d5c6b 52%, #0f766e 100%) !important;
+  background-size: 200% 200% !important;
+  animation: oceanGlow 12s ease infinite;
+  color: #ffffff !important;
+}
+
+.login-visual h1,
+.login-visual p,
+.login-visual .visual-location,
+.weather-current strong,
+.weather-current span,
+.weather-current .weather-updated {
+  color: #ffffff !important;
+}
+
+.weather-current .weather-stats > div {
+  background: rgba(255, 255, 255, 0.13) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+}
+
+.weather-current .weather-stats span {
+  color: #cbd5e1 !important;
+}
+
+.login-card {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--card-shadow) !important;
+  animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ==========================================================================
+   7. Komponen CCTV Kolam (Coming Soon)
+   ========================================================================== */
+.cctv-panel {
+  margin-top: 1.25rem;
+}
+
+.coming-soon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+[data-theme="dark"] .coming-soon-badge {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.18);
+}
+
+.cctv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 0.85rem;
+}
+
+.cctv-feed-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #09131d 0%, #13263a 100%);
+  border: 1px solid #23384e;
+  padding: 1.2rem;
+  color: #f8fafc;
+  min-height: 165px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.cctv-feed-card:hover {
+  transform: translateY(-3px);
+  border-color: #2dd4bf;
+}
+
+.cctv-feed-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
+
+.cctv-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: #cbd5e1;
+}
+
+.cctv-rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+.cctv-rec i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f59e0b;
+  display: inline-block;
+  animation: livePulse 2s infinite;
+}
+
+.cctv-center {
+  text-align: center;
+  margin: 0.85rem 0;
+}
+
+.cctv-center strong {
+  display: block;
+  color: #ffffff !important;
+  font-size: 0.98rem;
+  margin-bottom: 0.25rem;
+}
+
+.cctv-center span {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.cctv-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: #94a3b8;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  padding-top: 0.55rem;
+}
+
+/* ==========================================================================
+   8. Berita Cover & Kalender Dark/Light Support
+   ========================================================================== */
+.news-cover-wrap {
+  width: 100%;
+  height: 175px !important;
+  max-height: 175px !important;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-subtle);
+  margin-bottom: 0.75rem;
+  flex-shrink: 0;
+}
+
+.news-cover {
+  width: 100% !important;
+  height: 175px !important;
+  max-height: 175px !important;
+  object-fit: cover !important;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.news-card:hover .news-cover {
+  transform: scale(1.05);
+}
+
+.cal-day {
+  background: var(--bg-subtle) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+.cal-day.is-empty {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+.cal-day.is-today {
+  border-color: var(--accent-primary) !important;
+  color: var(--accent-primary) !important;
+  background: var(--accent-soft) !important;
+}
+
+.cal-day.is-selected {
+  background: #0d9488 !important;
+  color: #ffffff !important;
+  border-color: #0d9488 !important;
+}
+
+/* ==========================================================================
+   9. Keyframes Animasi & Entrance
+   ========================================================================== */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes oceanGlow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes livePulse {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65); transform: scale(0.95); }
+  70% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); transform: scale(1.1); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); transform: scale(0.95); }
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.page-heading,
+.metric-grid .metric-card,
+.dashboard-grid > .panel,
+.weather-layout > .panel,
+.log-layout > *,
+.table-panel,
+.announcement-panel,
+.cctv-panel,
+.news-grid .news-card {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.metric-grid .metric-card:nth-child(1) { animation-delay: 0.05s; }
+.metric-grid .metric-card:nth-child(2) { animation-delay: 0.12s; }
+.metric-grid .metric-card:nth-child(3) { animation-delay: 0.19s; }
+.metric-grid .metric-card:nth-child(4) { animation-delay: 0.26s; }
+
+.live-pill i {
+  animation: livePulse 2s infinite;
+}
+
+.weather-symbol,
+.forecast-icon {
+  display: inline-block;
+  animation: gentleFloat 3.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+/* Proteksi Logo agar Teks Gelap pada Logo Selalu Tajam di Mode Gelap */
+[data-theme="dark"] .sidebar .brand {
+  background: rgba(255, 255, 255, 0.94) !important;
+  padding: 0.45rem 0.85rem !important;
+  border-radius: 12px !important;
+  margin-bottom: 0.75rem !important;
+  display: inline-flex;
+}
+/* ==========================================================================
+   Upgrade Kartu Prakiraan Cuaca 5 Hari (Modern, Berjarak, Responsif HP)
+   ========================================================================== */
+.forecast-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.forecast-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+/* Menata setiap baris item yang dirender oleh berita.js */
+.forecast-list > * {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 0.75rem !important;
+  padding: 0.78rem 1rem !important;
+  border-radius: 12px !important;
+  background: var(--bg-subtle) !important;
+  border: 1px solid var(--border-subtle) !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  color: var(--text-primary) !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease !important;
+}
+
+.forecast-list > *:hover {
+  transform: translateX(4px);
+  border-color: var(--accent-primary) !important;
+  background: var(--accent-soft) !important;
+}
+
+/* Merapikan elemen anak di dalam tiap baris prakiraan */
+.forecast-list > * strong,
+.forecast-list > * b {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text-primary) !important;
+}
+
+.forecast-list > * span:last-child,
+.forecast-list > * small {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-primary) !important;
+  font-weight: 600;
+}
+
+/* Responsif di layar HP */
+@media (max-width: 640px) {
+  .forecast-list > * {
+    padding: 0.7rem 0.85rem !important;
+    font-size: 0.84rem !important;
+    flex-wrap: wrap;
+  }
+}
+
+}

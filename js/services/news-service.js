@@ -1,113 +1,124 @@
-import { APP_CONFIG } from "../config.js";
+import { dataService } from "./api-service.js";
 
-const feedUrl = "https://news.google.com/rss/search?q=budidaya+perikanan+akuakultur+Indonesia&hl=id&gl=ID&ceid=ID:id";
-const feedProxy = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`;
-const fallbackFeed = "https://www.antaranews.com/rss/ekonomi.xml";
-const fallbackProxy = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(fallbackFeed)}`;
-const weatherUrl = "https://api.open-meteo.com/v1/forecast?latitude=3.30&longitude=117.60&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FMakassar&forecast_days=5";
+const DEFAULT_LOCATION = Object.freeze({
+  latitude: 3.3,
+  longitude: 117.6,
+  label: "TARAKAN",
+  isAuto: false
+});
 
-async function getJSON(url) {
-  const response = await fetch(url, { headers: { Accept: "application/json" } });
-  if (!response.ok) throw new Error(`Layanan publik merespons HTTP ${response.status}.`);
-  return response.json();
+function buildWeatherUrl(lat, lon) {
+  const params = new URLSearchParams({
+    latitude: String(lat),
+    longitude: String(lon),
+    current: "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m",
+    daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
+    timezone: "Asia/Makassar",
+    forecast_days: "5"
+  });
+  return `https://api.open-meteo.com/v1/forecast?${params.toString()}`;
 }
 
-function safeUrl(value) {
+async function getJSON(url, timeoutMs = 6000) {
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
   try {
-    const url = new URL(value);
-    return url.protocol === "https:" ? url.href : "";
-  } catch {
-    return "";
+    const response = await fetch(url, {
+      headers: { Accept: "application/json" },
+      ...(controller ? { signal: controller.signal } : {})
+    });
+    if (!response.ok) throw new Error(`Layanan merespons HTTP ${response.status}.`);
+    return response.json();
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 }
 
-function stripMarkup(value) {
-  const documentValue = new DOMParser().parseFromString(String(value ?? ""), "text/html");
-  return (documentValue.body.textContent ?? "").replace(/\s+/g, " ").trim();
+function getDeviceCoordinates() {
+  return new Promise((resolve) => {
+    if (typeof navigator === "undefined" || !navigator.geolocation) {
+      resolve(null);
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const lat = Number(position?.coords?.latitude);
+        const lon = Number(position?.coords?.longitude);
+        if (Number.isFinite(lat) && Number.isFinite(lon)) {
+          resolve({ latitude: lat, longitude: lon });
+        } else {
+          resolve(null);
+        }
+      },
+      () => resolve(null),
+      { enableHighAccuracy: true, timeout: 6000, maximumAge: 300000 }
+    );
+  });
 }
 
-export async function getAquacultureNews() {
+async function resolveLocationLabel(lat, lon) {
   try {
-    const response = await getJSON(feedProxy);
-    if (response.status !== "ok" || !Array.isArray(response.items)) {
-      throw new Error(response.message || "Format berita tidak dikenali.");
+    const revUrl = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&localityLanguage=id`;
+    const geo = await getJSON(revUrl, 4000);
+    const place = geo?.locality || geo?.city || geo?.principalSubdivision || "";
+    if (place) {
+      return String(place).toUpperCase();
     }
-    return {
-      fallback: false,
-      items: response.items.slice(0, 9).map((item) => ({
-        title: stripMarkup(item.title) || "Berita akuakultur",
-        description: stripMarkup(item.description).slice(0, 220),
-        publishedAt: item.pubDate || "",
-        source: stripMarkup(item.author) || "Google News",
-        url: safeUrl(item.link),
-        category: "AKUAKULTUR & PERIKANAN"
-      })).filter((item) => item.url)
-    };
-  } catch (primaryError) {
-    try {
-      const response = await getJSON(fallbackProxy);
-      if (response.status !== "ok" || !Array.isArray(response.items)) {
-        throw new Error(response.message || "Format berita cadangan tidak dikenali.");
-      }
-      const items = response.items.map((item) => {
-        const title = stripMarkup(item.title);
-        const description = stripMarkup(item.content_text || item.content_html || item.description).slice(0, 220);
-        const combined = `${title} ${description}`.toLocaleLowerCase("id-ID");
-        return {
-          title: title || "Berita Indonesia",
-          description,
-          publishedAt: item.date_published || item.pubDate || "",
-          source: "ANTARA Ekonomi",
-          url: safeUrl(item.url || item.link),
-          category: ["ikan", "perikanan", "akuakultur", "tambak", "udang", "pesisir", "kelautan"].some((word) => combined.includes(word))
-            ? "PERIKANAN & PESISIR"
-            : "BERITA EKONOMI INDONESIA"
-        };
-      }).filter((item) => item.url);
-      return {
-        fallback: true,
-        warning: `RSS akuakultur sedang tidak tersedia (${primaryError.message}). Menampilkan berita cadangan ANTARA Ekonomi.`,
-        items: items.slice(0, 9)
-      };
-    } catch (fallbackError) {
-      throw new Error(`Berita akuakultur gagal dimuat: ${primaryError.message} Berita cadangan gagal dimuat: ${fallbackError.message}`);
-    }
+  } catch (_) {
+    // Gunakan fallback koordinat/label jika reverse geocode gagal
   }
+  return `${lat.toFixed(2)}°, ${lon.toFixed(2)}°`;
 }
 
-export async function getCoastalWeather() {
-  const data = await getJSON(weatherUrl);
-  if (!data.current || !data.daily) throw new Error("Data cuaca dari Open-Meteo tidak lengkap.");
+export async function getAquacultureNews(forceSync = false) {
+  const endpoint = forceSync ? "api/news.php?sync=1" : "api/news.php";
+  const response = await getJSON(endpoint);
+  if (!response.success || !Array.isArray(response.items)) {
+    throw new Error(response.error || "Gagal memuat berita dari database.");
+  }
   return {
-    current: data.current,
-    daily: data.daily
+    fallback: Boolean(response.fallback),
+    warning: response.warning || "",
+    items: response.items
   };
 }
 
-function readAnnouncements() {
-  const saved = localStorage.getItem(APP_CONFIG.storageKeys.announcements);
-  if (!saved) return [];
-  const announcements = JSON.parse(saved);
-  if (!Array.isArray(announcements)) throw new TypeError("Data pengumuman tidak sesuai format.");
-  return announcements;
+export async function getCoastalWeather() {
+  const coords = await getDeviceCoordinates();
+  const activeLocation = coords
+    ? {
+        latitude: coords.latitude,
+        longitude: coords.longitude,
+        label: await resolveLocationLabel(coords.latitude, coords.longitude),
+        isAuto: true
+      }
+    : { ...DEFAULT_LOCATION };
+
+  const data = await getJSON(buildWeatherUrl(activeLocation.latitude, activeLocation.longitude));
+  if (!data.current || !data.daily) throw new Error("Data cuaca dari Open-Meteo tidak lengkap.");
+
+  return {
+    current: data.current,
+    daily: data.daily,
+    location: activeLocation
+  };
+}
+
+export function extractAnnouncementList(payload) {
+  if (Array.isArray(payload)) return payload;
+  if (Array.isArray(payload?.items)) return payload.items;
+  if (Array.isArray(payload?.data)) return payload.data;
+  return [];
 }
 
 export const announcementService = {
-  getAll() {
-    return readAnnouncements().sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  async getAll() {
+    const raw = await dataService.getAnnouncements();
+    return extractAnnouncementList(raw);
   },
-
-  create(input) {
-    const announcement = { ...input, id: Date.now(), createdAt: new Date().toISOString() };
-    const announcements = [announcement, ...readAnnouncements()];
-    localStorage.setItem(APP_CONFIG.storageKeys.announcements, JSON.stringify(announcements));
-    return announcement;
-  },
-
-  delete(id) {
-    const announcements = readAnnouncements();
-    localStorage.setItem(APP_CONFIG.storageKeys.announcements, JSON.stringify(announcements.filter((item) => String(item.id) !== String(id))));
-  }
+  create: (input) => dataService.createAnnouncement(input),
+  delete: (id) => dataService.deleteAnnouncement(id)
 };
 
 export function getWeatherDescription(code) {

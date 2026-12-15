@@ -57,5 +57,9 @@ export const dataService = {
   getLogs: () => request(APP_CONFIG.endpoints.logs),
   createLog: (data) => request(APP_CONFIG.endpoints.logs, { method: "POST", body: JSON.stringify(data) }),
   updateLog: (id, data) => request(`${APP_CONFIG.endpoints.logs}?id=${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify(data) }),
-  deleteLog: (id) => request(`${APP_CONFIG.endpoints.logs}?id=${encodeURIComponent(id)}`, { method: "DELETE" })
+  deleteLog: (id) => request(`${APP_CONFIG.endpoints.logs}?id=${encodeURIComponent(id)}`, { method: "DELETE" }),
+
+  getAnnouncements: () => request("announcements.php"),
+  createAnnouncement: (data) => request("announcements.php", { method: "POST", body: JSON.stringify(data) }),
+  deleteAnnouncement: (id) => request(`announcements.php?id=${encodeURIComponent(id)}`, { method: "DELETE" })
 };

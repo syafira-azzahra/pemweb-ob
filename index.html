@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Dashboard monitoring kesehatan dan logistik pakan SiJaga Tambak, Tambak Laut, Tarakan.">
   <title>Dashboard · SiJaga Tambak</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/app.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <link rel="stylesheet" href="css/app.css?v=8">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
   <script type="module" src="js/pages/dashboard.js"></script>
 </head>
@@ -18,14 +20,36 @@
       <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.png" alt="Logo SiJaga Tambak"></a>
       <div class="nav-caption">MENU UTAMA</div>
       <nav class="side-nav">
-        <a class="nav-link active" href="index.html" aria-current="page"><span class="nav-icon">▦</span>Dashboard</a>
-        <a class="nav-link" data-role-allow="admin,owner" href="kolam.html"><span class="nav-icon">◉</span>Data Kolam</a>
-        <a class="nav-link" href="pencatatan.html"><span class="nav-icon">≋</span>Pencatatan Pakan</a>
-        <a class="nav-link" href="berita.html"><span class="nav-icon">◷</span>Berita & Cuaca</a>
+        <a class="nav-link active" href="index.html" aria-current="page">
+          <span class="nav-icon"><i class="ph-duotone ph-squares-four" style="font-size:1.2rem;"></i></span>Dashboard
+        </a>
+        <a class="nav-link" data-role-allow="admin,owner" href="kolam.html">
+          <span class="nav-icon"><i class="ph-duotone ph-fish-simple" style="font-size:1.2rem;"></i></span>Data Kolam
+        </a>
+        <a class="nav-link" href="pencatatan.html">
+          <span class="nav-icon"><i class="ph-duotone ph-waves" style="font-size:1.2rem;"></i></span>Pencatatan Pakan
+        </a>
+        <a class="nav-link" href="berita.html">
+          <span class="nav-icon"><i class="ph-duotone ph-cloud-sun" style="font-size:1.2rem;"></i></span>Berita &amp; Cuaca
+        </a>
+        <a class="nav-link" href="#cctv-section">
+          <span class="nav-icon"><i class="ph-duotone ph-security-camera" style="font-size:1.2rem;"></i></span>
+          <span>CCTV Kolam</span>
+          <small style="margin-left:auto;font-size:0.65rem;background:rgba(245,158,11,0.18);color:#d97706;padding:2px 7px;border-radius:999px;font-weight:700;">Soon</small>
+        </a>
       </nav>
       <div class="sidebar-bottom">
-        <div class="help-card"><span class="help-icon"></span><strong>Butuh bantuan?</strong><p>Hubungi tim pengelola tambak.</p><a href="mailto:info@sijagatambak.local">Hubungi kami <span>↗</span></a></div>
-        <div class="profile-button"><span class="avatar">ST</span><span class="profile-copy"><strong data-current-user>Pengguna</strong><small data-current-role>Role</small></span><button class="logout-button" type="button" data-logout aria-label="Keluar">↪</button></div>
+        <div class="help-card">
+          <span class="help-icon"><i class="ph-duotone ph-headset" style="font-size:1.35rem;color:var(--accent-primary);"></i></span>
+          <strong>Butuh bantuan?</strong>
+          <p>Hubungi tim pengelola tambak.</p>
+          <a href="https://wa.me/6282350125251?text=Halo%20Admin%20SiJaga%20Tambak%2C%20saya%20membutuhkan%20bantuan%20terkait%20operasional%20tambak." target="_blank" rel="noopener noreferrer">Hubungi kami <span>↗</span></a>
+        </div>
+        <div class="profile-button">
+          <span class="avatar">ST</span>
+          <span class="profile-copy"><strong data-current-user>Pengguna</strong><small data-current-role>Role</small></span>
+          <button class="logout-button" type="button" data-logout aria-label="Keluar"><i class="ph-bold ph-sign-out"></i></button>
+        </div>
       </div>
     </aside>
     <div class="sidebar-scrim" data-close-menu></div>
@@ -33,23 +57,158 @@
       <header class="topbar">
         <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="sidebar"><span></span><span></span><span></span></button>
         <div class="breadcrumb"><span>Halaman</span><b>/</b><strong>Dashboard</strong></div>
-        <div class="topbar-actions"><span class="today-label" data-today></span><span class="role-pill" data-current-role></span><button class="logout-button logout-top" type="button" data-logout>Keluar</button></div>
+        <div class="topbar-actions">
+          <span class="today-label" data-today></span>
+          <span class="role-pill" data-current-role></span>
+          <button class="logout-button logout-top" type="button" data-logout>Keluar</button>
+        </div>
       </header>
+
       <div class="content">
-        <section class="page-heading"><div><p class="eyebrow">RINGKASAN OPERASIONAL</p><h1>Dashboard</h1><p class="page-subtitle">Pantau kondisi tambak dan aktivitas pakan hari ini.</p></div><a class="button button-primary" href="pencatatan.html" data-role-allow="admin,keeper"><span>＋</span> Catat Pakan</a><a class="button button-primary" href="kolam.html" data-role-allow="owner">＋ Ajukan Kolam</a></section>
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">RINGKASAN OPERASIONAL</p>
+            <h1>Dashboard</h1>
+            <p class="page-subtitle">Pantau kondisi tambak, logistik pakan, dan kesiapan perangkat lapangan hari ini.</p>
+          </div>
+          <a class="button button-primary" href="pencatatan.html" data-role-allow="admin,keeper"><i class="ph-bold ph-plus"></i> Catat Pakan</a>
+          <a class="button button-primary" href="kolam.html" data-role-allow="owner"><i class="ph-bold ph-plus"></i> Ajukan Kolam</a>
+        </section>
+
         <div class="notice notice-info" data-mode-notice role="status" hidden></div>
+
         <section class="metric-grid" aria-label="Ringkasan data tambak">
-          <article class="metric-card"><div class="metric-top"><span>Total Kolam Aktif</span><span class="metric-icon icon-blue">◉</span></div><div class="metric-value" data-total-pools>—</div><div class="metric-foot"><span class="metric-dot"></span>Kolam terdaftar</div></article>
-          <article class="metric-card"><div class="metric-top"><span>Pakan Hari Ini</span><span class="metric-icon icon-teal">⌁</span></div><div class="metric-value"><span data-feed-total>—</span><small>kg</small></div><div class="metric-foot">Total pakan diberikan</div></article>
-          <article class="metric-card"><div class="metric-top"><span>Rata-rata Konsumsi</span><span class="metric-icon icon-purple">⌁</span></div><div class="metric-value"><span data-consumption>—</span><small>%</small></div><div class="metric-foot">Dari catatan hari ini</div></article>
-          <article class="metric-card"><div class="metric-top"><span>Perlu Dipantau</span><span class="metric-icon icon-amber">!</span></div><div class="metric-value" data-alert-count>—</div><div class="metric-foot">Kolam berstatus waspada</div></article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Total Kolam Aktif</span><span class="metric-icon icon-blue"><i class="ph-duotone ph-waves" style="font-size:1.35rem;"></i></span></div>
+            <div class="metric-value" data-total-pools>—</div>
+            <div class="metric-foot"><span class="metric-dot"></span>Kolam terdaftar</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Pakan Hari Ini</span><span class="metric-icon icon-teal"><i class="ph-duotone ph-package" style="font-size:1.35rem;"></i></span></div>
+            <div class="metric-value"><span data-feed-total>—</span><small>kg</small></div>
+            <div class="metric-foot">Total pakan diberikan</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Rata-rata Konsumsi</span><span class="metric-icon icon-purple"><i class="ph-duotone ph-chart-line-up" style="font-size:1.35rem;"></i></span></div>
+            <div class="metric-value"><span data-consumption>—</span><small>%</small></div>
+            <div class="metric-foot">Dari catatan hari ini</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Perlu Dipantau</span><span class="metric-icon icon-amber"><i class="ph-duotone ph-warning-circle" style="font-size:1.35rem;"></i></span></div>
+            <div class="metric-value" data-alert-count>—</div>
+            <div class="metric-foot">Kolam berstatus waspada</div>
+          </article>
         </section>
+
         <section class="dashboard-grid">
-          <article class="panel chart-panel"><div class="panel-heading"><div><h2>Perkembangan Pakan</h2><p>Pakan diberikan dan sisa pakan · 7 hari terakhir</p></div><span class="chart-legend"><i></i>Diberikan <i class="legend-left"></i>Sisa</span></div><div class="chart-canvas-wrap"><canvas id="feed-chart" aria-label="Grafik tren pakan diberikan dan sisa pakan selama tujuh hari"></canvas></div><p class="chart-error" data-chart-error role="status" hidden></p></article>
-          <article class="panel health-panel"><div class="panel-heading"><div><h2>Status Kesehatan Kolam</h2><p>Ringkasan kondisi kolam terkini</p></div><a class="text-link" data-role-allow="admin,owner" href="kolam.html">Lihat semua <span>→</span></a></div><div class="health-summary"><div class="health-ring"><strong data-health-percent>—<small>%</small></strong><span>kondisi baik</span></div><div class="health-key"><div><i class="key-dot key-good"></i><span>Optimal</span><b data-optimal-count>0</b></div><div><i class="key-dot key-watch"></i><span>Waspada</span><b data-watch-count>0</b></div><div><i class="key-dot key-critical"></i><span>Kritis</span><b data-critical-count>0</b></div></div></div><div class="health-note"><span>✓</span> Data diperbarui berdasarkan pencatatan terakhir.</div></article>
+          <article class="panel chart-panel">
+            <div class="panel-heading">
+              <div><h2>Perkembangan Pakan</h2><p>Pakan diberikan dan sisa pakan · 7 hari terakhir</p></div>
+              <span class="chart-legend"><i></i>Diberikan <i class="legend-left"></i>Sisa</span>
+            </div>
+            <div class="chart-canvas-wrap"><canvas id="feed-chart" aria-label="Grafik tren pakan diberikan dan sisa pakan selama tujuh hari"></canvas></div>
+            <p class="chart-error" data-chart-error role="status" hidden></p>
+          </article>
+
+          <article class="panel health-panel">
+            <div class="panel-heading">
+              <div><h2>Status Kesehatan Kolam</h2><p>Ringkasan kondisi kolam terkini</p></div>
+              <a class="text-link" data-role-allow="admin,owner" href="kolam.html">Lihat semua <span>→</span></a>
+            </div>
+            <div class="health-summary">
+              <div class="health-ring"><strong data-health-percent>—<small>%</small></strong><span>kondisi baik</span></div>
+              <div class="health-key">
+                <div><i class="key-dot key-good"></i><span>Optimal</span><b data-optimal-count>0</b></div>
+                <div><i class="key-dot key-watch"></i><span>Waspada</span><b data-watch-count>0</b></div>
+                <div><i class="key-dot key-critical"></i><span>Kritis</span><b data-critical-count>0</b></div>
+              </div>
+            </div>
+            <div class="health-note"><i class="ph-bold ph-check-circle" style="color:var(--accent-primary);"></i> Data diperbarui berdasarkan pencatatan terakhir.</div>
+          </article>
         </section>
-        <section class="panel table-panel"><div class="panel-heading"><div><h2>Pemantauan Kolam</h2><p>Kondisi dan penggunaan pakan terbaru</p></div><a class="button button-outline button-small" href="kolam.html" data-role-allow="admin,owner">Lihat semua kolam <span>→</span></a></div><div class="table-scroll"><table><thead><tr><th>Nama Kolam</th><th>Komoditas</th><th>Pakan Hari Ini</th><th>Konsumsi</th><th>Status</th><th></th></tr></thead><tbody data-dashboard-pools><tr><td colspan="6" class="empty-cell">Memuat data kolam...</td></tr></tbody></table></div></section>
-        <footer class="footer"><span>© 2026 SiJaga Tambak · Tarakan</span><span>Menjaga tambak, menjaga masa depan.</span></footer>
+
+        <section class="panel table-panel">
+          <div class="panel-heading">
+            <div><h2>Pemantauan Kolam</h2><p>Kondisi dan penggunaan pakan terbaru</p></div>
+            <a class="button button-outline button-small" href="kolam.html" data-role-allow="admin,owner">Lihat semua kolam <span>→</span></a>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Nama Kolam</th><th>Komoditas</th><th>Pakan Hari Ini</th><th>Konsumsi</th><th>Status</th><th></th></tr>
+              </thead>
+              <tbody data-dashboard-pools>
+                <tr><td colspan="6" class="empty-cell">Memuat data kolam...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- FITUR CCTV KOLAM (COMING SOON) -->
+        <section class="panel cctv-panel" id="cctv-section" aria-label="Pemantauan CCTV Kolam">
+          <div class="panel-heading">
+            <div>
+              <h2>Pemantauan CCTV Kolam</h2>
+              <p>Integrasi kamera pemantau permukaan air, kincir aerasi, dan pintu air tambak</p>
+            </div>
+            <span class="coming-soon-badge"><i class="ph-duotone ph-video-camera"></i> Coming Soon</span>
+          </div>
+
+          <div class="cctv-grid">
+            <article class="cctv-feed-card">
+              <div class="cctv-top">
+                <span>CAM-01 · KOLAM UTARA</span>
+                <span class="cctv-rec"><i></i>STANDBY</span>
+              </div>
+              <div class="cctv-center">
+                <i class="ph-duotone ph-security-camera" style="font-size:2rem;color:#2dd4bf;margin-bottom:0.35rem;display:inline-block;"></i>
+                <strong>Area Kincir &amp; Permukaan</strong>
+                <span>Menunggu aktivasi modul kamera lapangan</span>
+              </div>
+              <div class="cctv-foot">
+                <span>1080p IR Night</span>
+                <span>Tarakan · Zona A</span>
+              </div>
+            </article>
+
+            <article class="cctv-feed-card">
+              <div class="cctv-top">
+                <span>CAM-02 · PINTU AIR</span>
+                <span class="cctv-rec"><i></i>STANDBY</span>
+              </div>
+              <div class="cctv-center">
+                <i class="ph-duotone ph-waves" style="font-size:2rem;color:#38bdf8;margin-bottom:0.35rem;display:inline-block;"></i>
+                <strong>Saluran Pasang Surut</strong>
+                <span>Pemantauan debit &amp; kejernihan air masuk</span>
+              </div>
+              <div class="cctv-foot">
+                <span>1080p Weatherproof</span>
+                <span>Tarakan · Zona B</span>
+              </div>
+            </article>
+
+            <article class="cctv-feed-card">
+              <div class="cctv-top">
+                <span>CAM-03 · GUDANG PAKAN</span>
+                <span class="cctv-rec"><i></i>STANDBY</span>
+              </div>
+              <div class="cctv-center">
+                <i class="ph-duotone ph-package" style="font-size:2rem;color:#fbbf24;margin-bottom:0.35rem;display:inline-block;"></i>
+                <strong>Logistik &amp; Dermaga</strong>
+                <span>Pengawasan distribusi pakan harian</span>
+              </div>
+              <div class="cctv-foot">
+                <span>1080p Wide</span>
+                <span>Tarakan · Pos Utama</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <span>© 2026 SiJaga Tambak · Tarakan</span>
+          <span>Menjaga tambak, menjaga masa depan.</span>
+        </footer>
       </div>
     </main>
   </div>
