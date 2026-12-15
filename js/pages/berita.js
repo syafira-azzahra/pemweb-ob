@@ -92,7 +92,7 @@ function renderNews(items) {
     return `
       <article class="panel news-card">
         <div class="news-cover-wrap">
-          <img class="news-cover" src="${escapeHTML(coverSrc)}" alt="${escapeHTML(item.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fallbackCover}'">
+          <img class="news-cover" src="${escapeHTML(coverSrc)}" alt="${escapeHTML(item.title)}" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fallbackCover}'">
         </div>
         <span class="news-category">${escapeHTML(item.category || "AKUAKULTUR & PERIKANAN")}</span>
         <h3>${escapeHTML(item.title)}</h3>
@@ -401,5 +401,11 @@ if (refreshButton) {
   refreshButton.addEventListener("click", () => loadPublicData(true));
 }
 
+const scheduleIdle = window.requestIdleCallback
+  ? (cb) => window.requestIdleCallback(cb, { timeout: 500 })
+  : (cb) => setTimeout(cb, 120);
+
 loadPublicData(false);
-loadAnnouncements();
+scheduleIdle(() => {
+  loadAnnouncements();
+});
