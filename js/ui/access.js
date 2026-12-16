@@ -3,14 +3,15 @@ import { APP_CONFIG } from "../config.js";
 export const roleNames = Object.freeze({
   admin: "Admin",
   owner: "Pemilik Tambak",
-  keeper: "Penjaga Tambak"
+  keeper: "Penjaga Tambak",
+  demo: "Pengunjung Demo (Lihat Saja)"
 });
 
 const pageRoles = {
-  dashboard: ["admin", "owner", "keeper"],
-  pools: ["admin", "owner"],
-  logs: ["admin", "owner", "keeper"],
-  news: ["admin", "owner", "keeper"]
+  dashboard: ["admin", "owner", "keeper", "demo"],
+  pools: ["admin", "owner", "keeper", "demo"],
+  logs: ["admin", "owner", "keeper", "demo"],
+  news: ["admin", "owner", "keeper", "demo"]
 };
 
 const role = localStorage.getItem(APP_CONFIG.storageKeys.role);
@@ -31,6 +32,21 @@ if (page && (!Object.hasOwn(roleNames, role) || !pageRoles[page]?.includes(role)
     const userName = localStorage.getItem(APP_CONFIG.storageKeys.userName) || roleNames[role];
     element.textContent = userName;
   });
+
+  // Kunci tampilan UI jika masuk sebagai Demo (Read-Only)
+  if (role === "demo") {
+    const lockDemoUI = () => {
+      document.querySelectorAll("form button[type='submit'], [data-delete], [data-edit], [data-add], [data-approve], [data-reject]").forEach((btn) => {
+        btn.disabled = true;
+        btn.style.opacity = "0.5";
+        btn.style.pointerEvents = "none";
+        btn.title = "Mode Demo: hanya dapat melihat data";
+      });
+    };
+    lockDemoUI();
+    const observer = new MutationObserver(lockDemoUI);
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
 
   // Tombol Logout memanggil POST ke api/logout.php
   document.querySelectorAll("[data-logout]").forEach((button) => {

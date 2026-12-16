@@ -14,6 +14,29 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $raw = json_decode(file_get_contents('php://input'), true) ?? $_POST;
+
+// Mode Demo (Read-Only): tanpa kredensial admin/owner/keeper asli
+if (!empty($raw['demo'])) {
+    session_regenerate_id(true);
+    $_SESSION['user_id'] = 9999;
+    $_SESSION['nama'] = 'Pengunjung Demo';
+    $_SESSION['email'] = 'demo@sijagatambak.local';
+    $_SESSION['role'] = 'demo';
+    $_SESSION['is_demo'] = true;
+
+    echo json_encode([
+        'success' => true,
+        'message' => 'Masuk sebagai Demo (Mode Lihat Saja)',
+        'user' => [
+            'id' => 9999,
+            'nama' => 'Pengunjung Demo',
+            'email' => 'demo@sijagatambak.local',
+            'role' => 'demo'
+        ]
+    ]);
+    exit;
+}
+
 $email = trim((string)($raw['email'] ?? ''));
 $password = (string)($raw['password'] ?? '');
 
@@ -36,6 +59,7 @@ try {
     }
 
     session_regenerate_id(true);
+    unset($_SESSION['is_demo']);
     $_SESSION['user_id'] = (int)$user['id'];
     $_SESSION['nama'] = $user['nama'];
     $_SESSION['email'] = $user['email'];
