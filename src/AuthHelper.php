@@ -22,12 +22,34 @@ function getCsrfToken(): string {
     return $_SESSION['csrf_token'];
 }
 
+// Memblokir seluruh metode tulis (POST, PUT, DELETE) untuk sesi peran Demo (Read-Only)
+function blockDemoWrite(): void {
+    $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+    if (in_array($method, ['GET', 'HEAD', 'OPTIONS'], true)) {
+        return;
+    }
+
+    $isDemo = !empty($_SESSION['is_demo']) || (($_SESSION['email'] ?? '') === 'demo@sijagatambak.local');
+    $script = basename($_SERVER['SCRIPT_NAME'] ?? '');
+
+    if ($isDemo && $script !== 'logout.php') {
+        http_response_code(403);
+        echo json_encode([
+            'success' => false,
+            'error' => 'Mode Demo (Read-Only): Anda hanya dapat melihat data dan tidak dapat menambah, mengubah, atau menghapus data.',
+            'message' => 'Mode Demo (Read-Only): Anda hanya dapat melihat data dan tidak dapat menambah, mengubah, atau menghapus data.'
+        ]);
+        exit;
+    }
+}
+
 function verifyCsrfToken(): void {
     startSecureSession();
     $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
     if (in_array($method, ['GET', 'HEAD', 'OPTIONS'], true)) {
         return;
     }
+    blockDemoWrite();
     $headerToken = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
     $sessionToken = $_SESSION['csrf_token'] ?? '';
     if ($sessionToken === '' || !hash_equals($sessionToken, $headerToken)) {
@@ -44,6 +66,7 @@ function requireLogin(): void {
         echo json_encode(['success' => false, 'error' => 'Silakan login terlebih dahulu (401 Unauthorized)']);
         exit;
     }
+    blockDemoWrite();
 }
 
 function requireRole(array $allowedRoles): void {
